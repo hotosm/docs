@@ -28,18 +28,20 @@ PostGIS database.
 A Python wrapper for HOT's raw-data-api. This allows for downloading
 of frequently updated OSM data very conveniently.
 
-## [OSM Fieldwork](https://hotosm.github.io/osm-fieldwork)
+## [OSM Fieldwork](https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/osm-fieldwork)
 
 Various utility programs useful for field data collection using ODK
 Central. These modules are used extensively in Field for all the
 backend data processing.
 
-## [FieldTM Splitter](https://hotosm.github.io/fmtm-splitter)
+## [Area Splitter](https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/area-splitter)
 
 A splitting algorithm using PostGIS to divide an idea into task areas,
 factoring in prominent map features (roads, rivers, etc).
 
 The division is configurable via various parameters.
+
+Used by FieldTM and DroneTM.
 
 ## [fAIr Utilities](https://github.com/hotosm/fAIr-utilities)
 

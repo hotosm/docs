@@ -3,7 +3,8 @@
 This was last updated on 24/11/2026 and details how we build software.
 
 It applies to everyone writing code for our tools: HOT staff, contractors,
-and volunteers. Please read it before starting, and ask if anything is unclear.
+and volunteers. Contracts reference it too, including the AI usage rules.
+Please read it before starting, and ask if anything is unclear.
 
 Devs new to HOT can start at [Defining How We Build](#defining-how-we-build).
 

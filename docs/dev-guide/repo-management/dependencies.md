@@ -118,9 +118,9 @@ tools.
 Examples would be:
 
 - [osm-login-python](https://github.com/hotosm/osm-login-python)
-- [osm-fieldwork](https://github.com/hotosm/osm-fieldwork)
+- [osm-fieldwork](https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/osm-fieldwork)
 - [osm-rawdata](https://github.com/hotosm/osm-rawdata)
-- [area-splitter](https://github.com/hotosm/fmtm-splitter)
+- [area-splitter](https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/area-splitter)
 
 In these cases, the packages requires underlying dependencies to function.
 

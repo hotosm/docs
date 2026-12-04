@@ -118,8 +118,9 @@ We have a lot of duplicated logic that could be centralised:
   use the [raw-data-api-py](https://github.com/hotosm/raw-data-api-py)
   wrapper.
 - A bunch of OpenStreetMap-specific XLSForm surveys have been started
-  in [osm-fieldwork](https://hotosm.github.io/osm-fieldwork), but this
-  work needs some good community testing and peer review. The idea is to
+  in
+  [osm-fieldwork](https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/osm-fieldwork),
+  but this work needs some good community testing and peer review. The idea is to
   plug the XLSForms into FieldTM, for easy OSM-centric mapping of an area
   (to improve the map tags available, then push to OSM).
 
@@ -170,7 +171,7 @@ lightweight web component, that could be embedded into any web tool / web page:
 - [GCP Editor](https://github.com/hotosm/gcp-editor): developed for DroneTM,
   as a way to mark Ground Control Points on to captured images for more
   accurate georeferencing of the final imagery mosaic.
-- [FieldTM Splitter](https://github.com/hotosm/fmtm-splitter/issues/66): this
+- [Area Splitter](https://github.com/hotosm/fmtm-splitter/issues/66): this
   has yet to be developed, but the idea would be to have a self-contained
   splitting component, where an AOI can be divided based on certain criteria
   into task area. All of our tasking-manager type tools could benefit from this,
@@ -190,7 +191,7 @@ For example, OSM-Tagger will probably always rely on an external API due to
 it's reliance on Python Machine Learning libraries (this may change in future
 as JavaScript / Web Machine Learning libraries improve).
 
-But FieldTM Splitter could utilise PGLite to do the SQL splitting algorithms
+But Area Splitter could utilise PGLite to do the SQL splitting algorithms
 entirely in the web browser.
 
 ### QGIS Plugins: Easy Data Access

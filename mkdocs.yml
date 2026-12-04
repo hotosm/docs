@@ -189,12 +189,12 @@ nav:
       - UI / Design:
           - UI Components: https://hotosm.github.io/ui/
       - Python Modules:
-          - OSM Fieldwork: https://hotosm.github.io/osm-fieldwork/
+          - OSM Fieldwork: https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/osm-fieldwork
           - raw-data-api-py: https://hotosm.github.io/raw-data-api-py/
           - pg-nearest-city: https://hotosm.github.io/pg-nearest-city/
           - geojson-aoi-parser: https://hotosm.github.io/geojson-aoi-parser/
           - OSM Login: https://hotosm.github.io/osm-login-python/
-          - FieldTM Splitter: https://hotosm.github.io/fmtm-splitter/
+          - Area Splitter: https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/area-splitter
           - fAIr Utilities: https://hotosm.github.io/fAIr-utilities/
   - Other Sites:
       - Toolbox: https://toolbox.hotosm.org
