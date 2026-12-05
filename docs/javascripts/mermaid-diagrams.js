@@ -1,8 +1,10 @@
 (() => {
   const MERMAID_URL =
-    "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs";
   const SVG_PAN_ZOOM_URL =
     "https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js";
+  // fit() makes the diagram touch the frame edges, so zoom out slightly.
+  const FIT_MARGIN = 0.95;
 
   let renderInFlight = null;
   let mermaidApi = null;
@@ -67,6 +69,13 @@
     return panZoomReady;
   }
 
+  function fitToFrame(panZoom) {
+    panZoom.resize();
+    panZoom.fit();
+    panZoom.zoomBy(FIT_MARGIN);
+    panZoom.center();
+  }
+
   async function renderMermaidBlocks() {
     const sourceBlocks = document.querySelectorAll(
       "pre.mermaid-source, div.mermaid-source",
@@ -126,9 +135,7 @@
             minZoom: 0.3,
             maxZoom: 8,
           });
-          panZoom.resize();
-          panZoom.fit();
-          panZoom.center();
+          new ResizeObserver(() => fitToFrame(panZoom)).observe(viewport);
         }
       } catch (error) {
         diagram.innerHTML = `<pre>${String(error)}</pre>`;
