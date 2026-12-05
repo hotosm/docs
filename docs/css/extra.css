@@ -43,6 +43,42 @@
   max-width: 100%;
 }
 
+.diagram-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0;
+  font-size: 0.7rem;
+}
+
+.key-box {
+  padding: 0.1rem 0.5rem;
+  border: 2px solid;
+}
+
+.key-hot {
+  background: #fdd0d6;
+  border-color: #d73f3f;
+}
+
+.key-external {
+  background: #fff59b;
+  border-color: #faa71e;
+}
+
+.key-line {
+  display: inline-block;
+  width: 2rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border-top: 1px solid #a0a6ae;
+}
+
+.key-main {
+  border-top: 3px solid #1f2937;
+}
+
 @media (max-width: 768px) {
   .mermaid-viewport {
     aspect-ratio: 4 / 3;

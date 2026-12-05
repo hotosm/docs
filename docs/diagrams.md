@@ -18,6 +18,14 @@ gaps to aid an effective response.
 
 ## E2E
 
+<div class="diagram-key">
+  <strong>Legend</strong>
+  <span class="key-box key-hot">Maintained by HOT</span>
+  <span class="key-box key-external">External</span>
+  <span><span class="key-line key-main"></span>Main path</span>
+  <span><span class="key-line"></span>Other inputs / outputs</span>
+</div>
+
 ### 1. Imagery
 
 ```mermaid
@@ -27,7 +35,8 @@ flowchart LR
       direction TB
       DroneDeploy@{ img: "/images/logos/dronedeploy-logo.svg", label: "DroneDeploy", pos: "b", w: 120, h: 50 }
       Litchi@{ img: "/images/logos/litchi-logo.png", label: "Litchi", pos: "b", w: 92, h: 50 }
-      DJIFly@{ img: "/images/logos/dji-logo.svg", label: "DJI Fly", pos: "b", w: 92, h: 50 }
+      DJIFly@{ img: "/images/logos/dji-logo.svg", label: "DJI Fly / Pilot 2", pos: "b", w: 92, h: 50 }
+      Potensic@{ img: "/images/logos/potensic-logo.jpg", label: "Potensic Pro / Eve", pos: "b", w: 48, h: 48 }
     end
     subgraph OpenGCS["Open-Source / MAVLink"]
       direction TB
@@ -38,13 +47,14 @@ flowchart LR
   subgraph Capture["Capture"]
     direction TB
     Drones@{ img: "/images/logos/drone-icon.svg", label: "Drones", pos: "b", w: 56, h: 56 }
-    DGPS@{ img: "/images/logos/transmitter.svg", label: "DGPS Receiver", pos: "b", w: 52, h: 52 }
+    GCP@{ img: "/images/logos/transmitter.svg", label: "Ground Control Points (GNSS survey)", pos: "b", w: 52, h: 52 }
   end
 
   subgraph HOT["Maintained by HOT"]
     direction TB
-    DroneTM@{ img: "/images/logos/dronetm-logo.svg", label: "DroneTM", pos: "b", w: 50, h: 46 }
-    ScaleODM@{ img: "/images/logos/hot-logo.svg", label: "ScaleODM", pos: "b", w: 96, h: 58 }
+    DroneTM@{ img: "/images/logos/hot-drone-icon.svg", label: "DroneTM", pos: "b", w: 48, h: 48 }
+    ScaleODM@{ img: "/images/logos/scaleodm-logo.svg", label: "ScaleODM", pos: "b", w: 48, h: 48 }
+    OAM@{ img: "/images/logos/hot-oam-icon.svg", label: "OpenAerialMap", pos: "b", w: 48, h: 48 }
   end
 
   subgraph Processing["Processing"]
@@ -52,24 +62,23 @@ flowchart LR
     ODM@{ img: "/images/logos/odm-logo.svg", label: "OpenDroneMap", pos: "b", w: 120, h: 40 }
   end
 
-  OAM@{ img: "/images/logos/oam-logo.svg", label: "OpenAerialMap", pos: "b", w: 56, h: 56 }
   Satellite@{ img: "/images/logos/satellite-icon.svg", label: "Open Satellite Imagery", pos: "b", w: 54, h: 54 }
+  Mapping@{ img: "/images/logos/user-icon.svg", label: "Mapping tools (TM, fAIr, FieldTM, iD, JOSM, QGIS)", pos: "b", w: 52, h: 52 }
 
-  DroneTM -- "Waypoint file" --> DroneDeploy
-  DroneTM -- "Waypoint file" --> Litchi
-  DroneTM -- "Waypoint file" --> DJIFly
-  DroneTM -- "Waypoint file" --> QGroundControl
-  DroneDeploy -- "Flight control" --> Drones
-  Litchi -- "Flight control" --> Drones
-  DJIFly -- "Flight control" --> Drones
-  QGroundControl -- "Flight control" --> Drones
-  DGPS -- "Ground Control Points" --> DroneTM
-  Drones -- "Raw imagery" --> DroneTM
-  DroneTM -- "Photos + metadata" --> ScaleODM
-  ScaleODM -- "Autoscaled tasks" --> ODM
-  ODM -- "Processed imagery" --> OAM
-  DroneTM -- "Imagery Metadata" --> OAM
-  Satellite -- "Basemap imagery" --> OAM
+  %% Main path edges come first, as linkStyle styles them by position.
+  Drones == "Raw photos (file)" ==> DroneTM
+  DroneTM == "Processing job (API)" ==> ScaleODM
+  ScaleODM == "Autoscaled tasks" ==> ODM
+  ODM == "Orthophoto, DEM, 3D (file)" ==> DroneTM
+  DroneTM == "Orthophoto + metadata (API)" ==> OAM
+  OAM == "Imagery tiles (link) or download (file)" ==> Mapping
+  DroneTM -- "Waypoint file (file)" --> FlightApps
+  FlightApps -- "Flight control" --> Drones
+  GCP -- "GCP coordinates (file)" --> DroneTM
+  Satellite -- "Partner imagery (link, STAC)" --> OAM
+
+  linkStyle default stroke:#A0A6AE
+  linkStyle 0,1,2,3,4,5 stroke:#1F2937
 
   style HOT fill:#FDD0D6,stroke:#D73F3F,stroke-width:2px
   style FlightApps fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
@@ -79,118 +88,175 @@ flowchart LR
   style Processing fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
 ```
 
+OpenAerialMap is where all of the processed imagery ends up, whether it
+came from a drone, a satellite or an imagery partner. Every later stage
+loads its imagery from OAM.
+
 ### 2. Remote Mapping
 
 ```mermaid
 flowchart LR
   subgraph HOT["Maintained by HOT"]
     direction TB
-    OAM@{ img: "/images/logos/oam-logo.svg", label: "OpenAerialMap", pos: "b", w: 56, h: 56 }
-    FAIR@{ img: "/images/logos/hot-logo.svg", label: "fAIr", pos: "b", w: 96, h: 58 }
-    TM@{ img: "/images/logos/hot-logo.svg", label: "Tasking Manager", pos: "b", w: 96, h: 58 }
-    Sandbox@{ img: "/images/logos/generic-data-icon.svg", label: "OSM Sandbox", pos: "b", w: 48, h: 48 }
-    RawDataAPI@{ img: "/images/logos/hot-logo.svg", label: "Raw Data API", pos: "b", w: 96, h: 58 }
-    ExportTool@{ img: "/images/logos/hot-logo.svg", label: "Export Tool", pos: "b", w: 96, h: 58 }
+    OAM@{ img: "/images/logos/hot-oam-icon.svg", label: "OpenAerialMap", pos: "b", w: 48, h: 48 }
+    FAIR@{ img: "/images/logos/hot-fair-icon.svg", label: "fAIr", pos: "b", w: 48, h: 48 }
+    TM@{ img: "/images/logos/hot-tm-icon.svg", label: "Tasking Manager", pos: "b", w: 48, h: 48 }
+    Sandbox@{ img: "/images/logos/generic-data-icon.svg", label: "TM Sandbox", pos: "b", w: 48, h: 48 }
   end
 
   subgraph External["External Ecosystem"]
     direction TB
     MapSwipe@{ img: "/images/logos/mapswipe-logo.svg", label: "MapSwipe", pos: "b", w: 54, h: 54 }
-    Rapid@{ img: "/images/logos/rapid-logo.png", label: "Rapid", pos: "b", w: 96, h: 40 }
-    OtherSources@{ img: "/images/logos/generic-data-icon.svg", label: "Other Data Sources", pos: "b", w: 48, h: 48 }
-    Overture@{ img: "/images/logos/overture-logo.svg", label: "Overture", pos: "b", w: 52, h: 50 }
+    subgraph Editors["OSM Editors (also JOSM)"]
+      iD@{ img: "/images/logos/id-logo.png", label: "iD", pos: "b", w: 48, h: 48 }
+      Rapid@{ img: "/images/logos/rapid-logo.png", label: "Rapid", pos: "b", w: 96, h: 40 }
+    end
+    Overture@{ img: "/images/logos/overture-logo.svg", label: "Overture / other data", pos: "b", w: 52, h: 50 }
+    HuggingFace@{ img: "/images/logos/huggingface-logo.svg", label: "Hugging Face", pos: "b", w: 48, h: 48 }
   end
 
   OSM@{ img: "/images/logos/osm-logo.svg", label: "OpenStreetMap", pos: "b", w: 80, h: 80 }
+  ProjectData@{ img: "/images/logos/database-icon.svg", label: "Non-OSM data", pos: "b", w: 52, h: 52 }
 
-  OAM -- "1. Imagery context" --> FAIR
-  MapSwipe -- "2. Training / validation data" --> FAIR
-  FAIR -- "3. Model predictions" --> TM
-  FAIR -. "3. Direct features (no TM)" .-> Rapid
-  OSM -- "4a. Existing map data" --> TM
-  Overture -- "4b. Reference data" --> TM
-  OtherSources -- "4c. Additional data" --> TM
-  TM -. "5. Optional validation" .-> MapSwipe
-  TM -- "6. Conflation UI" --> Rapid
-  TM --> Sandbox
-  Rapid -- "7. Mapped output" --> OSM
-  OSM --> RawDataAPI --> ExportTool
+  %% Main path edges come first, as linkStyle styles them by position.
+  OAM == "Imagery (link, TMS)" ==> TM
+  TM == "Tasks (link)" ==> Editors
+  Editors == "Edits (API)" ==> OSM
+  OAM -- "Imagery (link, TMS)" --> FAIR
+  FAIR <-- "fAIrSwipe validation (API)" --> MapSwipe
+  FAIR -- "Training data + models (file)" --> HuggingFace
+  OSM -- "Existing map data (API)" --> TM
+  TM -- "Map outside OSM" --> Sandbox
+  Overture -- "Reference data (file)" --> Sandbox
+  Sandbox -- "Conflated data (API)" --> OSM
+  Sandbox -- "Export (file)" --> ProjectData
+  FAIR -. "Predictions to validate (planned)" .-> TM
+
+  linkStyle default stroke:#A0A6AE
+  linkStyle 0,1,2 stroke:#1F2937
 
   style HOT fill:#FDD0D6,stroke:#D73F3F,stroke-width:2px
   style External fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
+  style Editors fill:#FFF9C3,stroke:#FAA71E,stroke-width:1px
 ```
+
+Using fAIr is optional. Many TM projects use OAM imagery directly.
+
+If data shouldn't go into OSM, it can be mapped in a TM Sandbox project
+instead, then exported.
 
 ### 3. Field Mapping
 
 ```mermaid
 flowchart LR
-  OAM@{ img: "/images/logos/oam-logo.svg", label: "OpenAerialMap", pos: "b", w: 56, h: 56 }
+  OSM@{ img: "/images/logos/osm-logo.svg", label: "OpenStreetMap", pos: "b", w: 80, h: 80 }
 
   subgraph HOT["Maintained by HOT"]
     direction TB
-    FieldTM@{ img: "/images/logos/hot-logo.svg", label: "Field Mapping TM", pos: "b", w: 96, h: 58 }
+    OAM@{ img: "/images/logos/hot-oam-icon.svg", label: "OpenAerialMap", pos: "b", w: 48, h: 48 }
+    FieldTM@{ img: "/images/logos/hot-field-icon.svg", label: "Field Mapping TM", pos: "b", w: 48, h: 48 }
+    ChatMap@{ img: "/images/logos/hot-chatmap-icon.svg", label: "ChatMap", pos: "b", w: 48, h: 48 }
   end
 
-  subgraph Mobile["Mobile Data Collection"]
+  subgraph Survey["Survey Apps"]
     direction TB
-    ODK@{ img: "/images/logos/odk-logo.svg", label: "ODK", pos: "b", w: 100, h: 55 }
-    KoBoToolbox@{ img: "/images/logos/kobotoolbox-logo.svg", label: "KoBoToolbox", pos: "b", w: 54, h: 54 }
+    ODK@{ img: "/images/logos/odk-logo.svg", label: "ODK (also Kobo, Ona)", pos: "b", w: 100, h: 55 }
     QField@{ img: "/images/logos/qgis-logo.svg", label: "QField", pos: "b", w: 54, h: 54 }
-    ChatMap@{ img: "/images/logos/hot-logo.svg", label: "ChatMap", pos: "b", w: 96, h: 58 }
-    ONA@{ img: "/images/logos/ona.io-logo.png", label: "ONA", pos: "b", w: 52, h: 52 }
   end
 
-  Panoramax@{ img: "/images/logos/panoramax-logo.svg", label: "Panoramax", pos: "b", w: 52, h: 52 }
-  OSM@{ img: "/images/logos/osm-logo.svg", label: "OpenStreetMap", pos: "b", w: 80, h: 80 }
+  subgraph SimpleApps["Simple Apps"]
+    direction TB
+    CoMapeo@{ img: "/images/logos/comapeo-logo.png", label: "CoMapeo", pos: "b", w: 40, h: 40 }
+    subgraph OSMApps["OSM Apps"]
+      EveryDoor@{ img: "/images/logos/everydoor-logo.svg", label: "Every Door", pos: "b", w: 40, h: 40 }
+      StreetComplete@{ img: "/images/logos/streetcomplete-logo.svg", label: "StreetComplete", pos: "b", w: 40, h: 40 }
+      CoMaps@{ img: "/images/logos/comaps-logo.png", label: "CoMaps", pos: "b", w: 40, h: 40 }
+    end
+  end
 
-  OAM -- "Imagery basemap" --> FieldTM
-  FieldTM -- "Coordinate Mapping Project" --> ODK
-  FieldTM --> KoBoToolbox
-  FieldTM --> QField
-  FieldTM --> ChatMap
-  FieldTM --> ONA
-  ODK -. "Street imagery" .-> Panoramax
-  KoBoToolbox --> Panoramax
-  QField --> Panoramax
-  ChatMap --> Panoramax
-  ONA --> Panoramax
-  Panoramax -- "ML-extracted tags" --> OSM
-  FieldTM -- "Geometries and Tags" --> OSM
+  subgraph Chat["Chat Apps"]
+    direction TB
+    WhatsApp@{ img: "/images/logos/whatsapp-logo.svg", label: "WhatsApp", pos: "b", w: 32, h: 32 }
+    Telegram@{ img: "/images/logos/telegram-logo.svg", label: "Telegram", pos: "b", w: 32, h: 32 }
+    Signal@{ img: "/images/logos/signal-logo.svg", label: "Signal", pos: "b", w: 32, h: 32 }
+  end
+  StreetCam@{ img: "/images/logos/user-icon.svg", label: "Phone / 360 camera", pos: "b", w: 52, h: 52 }
+  Panoramax@{ img: "/images/logos/panoramax-logo.svg", label: "Panoramax", pos: "b", w: 52, h: 52 }
+  ProjectData@{ img: "/images/logos/database-icon.svg", label: "Non-OSM data", pos: "b", w: 52, h: 52 }
+
+  %% Main path edges come first, as linkStyle styles them by position.
+  OAM == "Basemap (link / PMTiles file)" ==> FieldTM
+  FieldTM == "Form or QGIS project + tasks (API)" ==> Survey
+  Survey == "Submissions (API)" ==> FieldTM
+  FieldTM == "Verified features (API)" ==> OSM
+  OSM -- "Existing features (API)" --> FieldTM
+  FieldTM -- "Task area (link / QR)" --> SimpleApps
+  OSMApps -- "Edits (API)" --> OSM
+  CoMapeo -- "Observations (file)" --> ProjectData
+  FieldTM -- "Survey data (file)" --> ProjectData
+  Chat -- "Locations + media (file / bot)" --> ChatMap
+  ChatMap -- "Map data (file)" --> ProjectData
+  StreetCam -- "Street-level photos (file)" --> Panoramax
+  Panoramax -- "Street imagery in editors (link)" --> OSM
+  FieldTM -. "Street-level capture (planned)" .-> Panoramax
+  ChatMap -. "Geotagged photos (planned)" .-> Panoramax
+  ProjectData -. "Merge into OSM (optional)" .-> OSM
+
+  linkStyle default stroke:#A0A6AE
+  linkStyle 0,1,2,3 stroke:#1F2937
 
   style HOT fill:#FDD0D6,stroke:#D73F3F,stroke-width:2px
-  style Mobile fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
+  style Survey fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
+  style SimpleApps fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
+  style OSMApps fill:#FFF9C3,stroke:#FAA71E,stroke-width:1px
+  style Chat fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
 ```
+
+Street-level imagery is captured on the ground too, with a phone or a
+360 camera, then uploaded to Panoramax. Mappers can then view it inside
+most OSM editors.
+
+Not all field data belongs in OSM. For example, a health facility
+assessment, or survey questions specific to a single project. This data
+stays in FieldTM, CoMapeo or ChatMap, and can be exported for use elsewhere.
 
 ### 4. Data Insights
 
 ```mermaid
 flowchart LR
   OSM@{ img: "/images/logos/osm-logo.svg", label: "OpenStreetMap", pos: "b", w: 80, h: 80 }
+  ProjectData@{ img: "/images/logos/database-icon.svg", label: "Non-OSM data", pos: "b", w: 52, h: 52 }
 
   subgraph HOT["Maintained by HOT"]
     direction TB
     RawDataAPI@{ img: "/images/logos/hot-logo.svg", label: "Raw Data API", pos: "b", w: 96, h: 58 }
-    ExportTool@{ img: "/images/logos/hot-logo.svg", label: "Export Tool", pos: "b", w: 96, h: 58 }
+    ExportTool@{ img: "/images/logos/hot-export-icon.svg", label: "Export Tool", pos: "b", w: 48, h: 48 }
+    UMap@{ img: "/images/logos/hot-umap-icon.svg", label: "uMap", pos: "b", w: 48, h: 48 }
   end
 
   subgraph Analytics["Analytics"]
     ohsomeNow@{ img: "/images/logos/ohsomenow-logo.svg", label: "ohsomeNow Statistics", pos: "b", w: 120, h: 35 }
   end
 
-  subgraph Outputs["Visualisation & Distribution"]
+  subgraph Outputs["Analysis & Distribution"]
     direction TB
     HDX@{ img: "/images/logos/humdata-logo.svg", label: "Humanitarian Data Exchange", pos: "b", w: 70, h: 68 }
     QGIS@{ img: "/images/logos/qgis-logo.svg", label: "QGIS", pos: "b", w: 54, h: 54 }
-    UMap@{ img: "/images/logos/umap-logo.svg", label: "uMap", pos: "b", w: 60, h: 60 }
   end
 
-  OSM -- "Software queries" --> RawDataAPI
+  %% Main path edges come first, as linkStyle styles them by position.
+  OSM == "Filtered extracts (API)" ==> RawDataAPI
+  RawDataAPI == "Extracts (API)" ==> ExportTool
+  ExportTool == "GIS data (file)" ==> QGIS
+  ExportTool == "Map layers (file)" ==> UMap
   OSM -- "Historical analysis" --> ohsomeNow
-  RawDataAPI -- "Human exports" --> ExportTool
-  ExportTool -- "Humanitarian datasets" --> HDX
-  ExportTool -- "GIS data" --> QGIS
-  ExportTool -- "Map layers" --> UMap
+  RawDataAPI -- "Country datasets (API)" --> HDX
+  ProjectData -- "Project data (file)" --> UMap
+  ProjectData -- "Project data (file)" --> QGIS
   ohsomeNow -- "Statistics & trends" --> QGIS
+
+  linkStyle default stroke:#A0A6AE
+  linkStyle 0,1,2,3 stroke:#1F2937
 
   style HOT fill:#FDD0D6,stroke:#D73F3F,stroke-width:2px
   style Analytics fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
