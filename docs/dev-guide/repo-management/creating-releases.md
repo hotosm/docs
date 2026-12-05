@@ -25,7 +25,7 @@ Most repos track a single version through a few files:
 
 ## 2. Making the release in Github
 
-1. Update the version throughout the code ([Bumping a Version](./version-control#bumping-a-version)).
+1. Update the version throughout the code ([Bumping a Version](./version-control.md#bumping-a-version)).
    Note that it's possible to update the versions manually, but using the listed
    tools simply helps to keep them properly in sync.
 2. Go to the Releases page of your repo
@@ -100,4 +100,4 @@ Worst case:
       schema to be compatible with the rollback release...
 
       To connect to the db, see
-      [production database](../../devops/production-db.md#accessing--exposing-the-db)
+      [production database](../../devops/production-db.md#accessing-exposing-the-db)

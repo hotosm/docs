@@ -14,7 +14,7 @@ publishing is $99 annually.
 
 ### Android PWABuilder
 
-The simplest approach is to use [pwabuilder.com](pwabuilder.com) to do this.
+The simplest approach is to use [pwabuilder.com](https://www.pwabuilder.com) to do this.
 
 Point the website to your PWA, and it will package it up for you, providing
 a final APK/AAB you can publish.
@@ -75,7 +75,7 @@ has some great pre-built containers that do just this.
 
 ### iOS PWABuilder
 
-As with Android above, simply visit [pwabuilder.com](pwabuilder.com) to do this.
+As with Android above, simply visit [pwabuilder.com](https://www.pwabuilder.com) to do this.
 
 Point the website to your PWA, and it will package it up for you, providing
 an XCode project that can be worked on.

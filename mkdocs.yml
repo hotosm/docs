@@ -31,6 +31,9 @@ theme:
 exclude_docs: |
   !.well-known
 
+not_in_nav: |
+  /LICENSE.md
+
 extra_css:
   - css/extra.css
   - css/chat-widget.css
