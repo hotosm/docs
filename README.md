@@ -42,8 +42,8 @@ flowchart LR
 
   subgraph FieldMapping["3) Field Mapping"]
     direction TB
-    FieldTM@{ img: "/images/logos/hot-field-icon.svg", label: "Field Mapping TM", pos: "b", w: 48, h: 48 }
     ChatMap@{ img: "/images/logos/hot-chatmap-icon.svg", label: "ChatMap", pos: "b", w: 48, h: 48 }
+    FieldTM@{ img: "/images/logos/hot-field-icon.svg", label: "Field Mapping TM", pos: "b", w: 48, h: 48 }
     subgraph MappingApps["Mapping tools (e.g.)"]
       direction LR
       ODK@{ img: "/images/logos/odk-logo.svg", label: "ODK", pos: "b", w: 60, h: 33 }
@@ -59,42 +59,22 @@ flowchart LR
   end
   end
 
-  subgraph External["External Ecosystem"]
-    direction TB
+  subgraph External["External"]
     OSM@{ img: "/images/logos/osm-logo.svg", label: "OpenStreetMap", pos: "b", w: 96, h: 58 }
-    MapSwipe@{ img: "/images/logos/mapswipe-logo.svg", label: "MapSwipe", pos: "b", w: 54, h: 54 }
-    Satellite@{ img: "/images/logos/satellite-icon.svg", label: "Open Satellite Imagery", pos: "b", w: 54, h: 54 }
-    OhsomeNow@{ img: "/images/logos/ohsomenow-logo.svg", label: "ohsomeNow Statistics", pos: "b", w: 96, h: 58 }
-    HDX@{ img: "/images/logos/humdata-logo.svg", label: "Humanitarian Data Exchange", pos: "b", w: 70, h: 68 }
-    Overture@{ img: "/images/logos/overture-logo.svg", label: "Overture / other data", pos: "b", w: 96, h: 58 }
   end
 
   %% Main path edges come first, then the Portal links, as linkStyle styles them by position.
-  DroneTM ==> OAM
-  OAM ==> TM
-  TM ==> OSM
-  OSM <==> FieldTM
-  OSM ==> ExportTool
-  ExportTool ==> UMap
+  Imagery ==> HOTDigitization
+  HOTDigitization ==> FieldMapping
+  FieldMapping ==> DataAccess
+  HOTDigitization ==> OSM
+  OSM <==> FieldMapping
+  OSM ==> DataAccess
   Portal --- Imagery
   Portal --- HOTDigitization
   Portal --- FieldMapping
   Portal --- DataAccess
-  Satellite --> OAM
-  OAM --> FAIR
-  FAIR <--> TM
-  FAIR <--> MapSwipe
-  OSM --> TM
-  Overture --> TM
-  OAM --> FieldTM
-  FieldTM --> MappingApps
-  MappingApps --> OSM
-  ExportTool --> HDX
-  FieldTM --> UMap
-  ChatMap --> UMap
-  OSM --> OhsomeNow
 
-  linkStyle default stroke:#A0A6AE
   linkStyle 0,1,2,3,4,5 stroke:#1F2937
   linkStyle 6,7,8,9 stroke:#D73F3F,stroke-width:3px
 
