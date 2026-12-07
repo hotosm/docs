@@ -1,11 +1,11 @@
 # Modularization
 
 HOT has many tools which have similar requirements for backend and
-frontend functionality. To reduce long-term maintainance and code
+frontend functionality. To reduce long-term maintenance and code
 duplication, it's better to have the shared functionality in
 standalone modules. The other advantage of small sharable modules is
-it's much easy to enhance or debug when not buried in much larger
-prohects.
+they are much easier to enhance or debug when not buried in much larger
+projects.
 
 Each tool is independent, but shares components and approaches where it
 can. [Portal](../../projects/portal.md) is the primary entry point and interface tying our tools together.
@@ -15,8 +15,8 @@ can. [Portal](../../projects/portal.md) is the primary entry point and interface
 - **Login and accounts:** the same HOT Login account is available in every
   tool. It covers signup / login, the user menu, API tokens, data deletion
   requests, organisations, teams, roles and notifications.
-- **UI / UX:** shared design definitions and [UI components](https://github.com/hotosm/ui),
-  look across tools (see [frontend](frontend.md)).
+- **UI / UX:** shared design definitions and [UI components](https://github.com/hotosm/ui)
+  give a consistent look across tools (see [frontend](frontend.md)).
 - **Task splitting:** [Area Splitter](https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/area-splitter)
   is used by FieldTM and DroneTM.
 - **AI chatbot / FAQ:** an [experimental assistant](https://github.com/hotosm/docs/tree/main/chat)
@@ -33,7 +33,7 @@ can. [Portal](../../projects/portal.md) is the primary entry point and interface
 ## Backend
 
 Backend Python modules are released on
-[PyPi](https://pypi.org) to be installed across multiple services.
+[PyPI](https://pypi.org) to be installed across multiple services.
 
 See the [backend](backend.md) page for more info.
 
@@ -47,7 +47,6 @@ buttons, sidebars, etc).
 
 We also use frontend map libraries extensively (obviously).
 
-Currently we favour [OpenLayers](https://openlayers.org/) due to it's
-breadth of functionality.
+Currently we favour [MapLibre](https://maplibre.org), via `svelte-maplibre-gl`.
 
 See the [frontend](frontend.md) page for more info.

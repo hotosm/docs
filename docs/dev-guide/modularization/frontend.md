@@ -11,8 +11,8 @@ but will be rolled out for all projects eventually.
 
 ## Shared Map Components
 
-We are contributing to and building out the
-[svelte-maplibre](https://github.com/dimfeld/svelte-maplibre)
+We use the
+[svelte-maplibre-gl](https://github.com/MIERUNE/svelte-maplibre-gl)
 package.
 
 This is built around MapLibre, with a goal to export the components
@@ -25,7 +25,7 @@ library to be integrated into our tools.
 The plan would be to support various cloud optimised geo data formats:
 
 - COG
-- flatgeobuf
+- FlatGeobuf
 - GeoParquet
 - PMTiles
 
@@ -34,7 +34,7 @@ The plan would be to support various cloud optimised geo data formats:
 HOT's [GCP Editor](https://github.com/hotosm/gcp-editor) is a web component
 that can be embedded into any web application.
 
-It's purpose is to mark Ground Control Points on collected aerial imagery,
+Its purpose is to mark Ground Control Points on collected aerial imagery,
 assisting the processing workflow for accurately matching collected
 imagery to known coordinates in the field.
 
@@ -44,4 +44,4 @@ as a shared component amongst tools.
 ## QR Codes
 
 [Reads and decodes](https://github.com/hotosm/qrcodes) base64 and zlib
-encoded JSON data within a QRCode in Javascript
+encoded JSON data within a QR code in JavaScript.
