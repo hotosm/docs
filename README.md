@@ -30,46 +30,45 @@ tools. There is more info about [modularization](dev-guide/modularization/intro.
   <span class="key-box key-external">External</span>
   <span><span class="key-line key-main"></span>Main flow</span>
   <span><span class="key-line key-portal"></span>Portal link</span>
-  <span><span class="key-line key-planned"></span>Optional</span>
 </div>
 
 ```mermaid
 flowchart LR
   subgraph PortalBox["HOT Portal: one login, linking the tools and project pages from every stage"]
-    Portal@{ img: "/images/logos/hot-portal-icon.svg", label: "Portal", pos: "b", w: 64, h: 64 }
+    Portal@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/hot-portal-icon.svg", label: "Portal", pos: "b", w: 64, h: 64 }
   subgraph Imagery["1) Imagery"]
     direction TB
-    OAM@{ img: "/images/logos/hot-oam-icon.svg", label: "OpenAerialMap", pos: "b", w: 48, h: 48 }
-    DroneTM@{ img: "/images/logos/hot-drone-icon.svg", label: "DroneTM", pos: "b", w: 48, h: 48 }
+    OAM@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/hot-oam-icon.svg", label: "OpenAerialMap", pos: "b", w: 48, h: 48 }
+    DroneTM@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/hot-drone-icon.svg", label: "DroneTM", pos: "b", w: 48, h: 48 }
   end
 
   subgraph HOTDigitization["2) Remote Mapping"]
     direction TB
-    TM@{ img: "/images/logos/hot-tm-icon.svg", label: "Tasking Manager", pos: "b", w: 48, h: 48 }
-    FAIR@{ img: "/images/logos/hot-fair-icon.svg", label: "fAIr", pos: "b", w: 48, h: 48 }
+    TM@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/hot-tm-icon.svg", label: "Tasking Manager", pos: "b", w: 48, h: 48 }
+    FAIR@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/hot-fair-icon.svg", label: "fAIr", pos: "b", w: 48, h: 48 }
   end
 
   subgraph FieldMapping["3) Field Mapping"]
     direction TB
-    ChatMap@{ img: "/images/logos/hot-chatmap-icon.svg", label: "ChatMap", pos: "b", w: 48, h: 48 }
-    FieldTM@{ img: "/images/logos/hot-field-icon.svg", label: "Field Mapping TM", pos: "b", w: 48, h: 48 }
+    ChatMap@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/hot-chatmap-icon.svg", label: "ChatMap", pos: "b", w: 48, h: 48 }
+    FieldTM@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/hot-field-icon.svg", label: "Field Mapping TM", pos: "b", w: 48, h: 48 }
     subgraph MappingApps["Mapping tools (e.g.)"]
       direction LR
-      ODK@{ img: "/images/logos/odk-logo.svg", label: "ODK", pos: "b", w: 60, h: 33 }
-      QField@{ img: "/images/logos/qgis-logo.svg", label: "QField", pos: "b", w: 36, h: 36 }
-      Panoramax@{ img: "/images/logos/panoramax-logo.svg", label: "Panoramax", pos: "b", w: 36, h: 36 }
+      ODK@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/odk-logo.svg", label: "ODK", pos: "b", w: 60, h: 33 }
+      QField@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/qgis-logo.svg", label: "QField", pos: "b", w: 36, h: 36 }
+      Panoramax@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/panoramax-logo.svg", label: "Panoramax", pos: "b", w: 36, h: 36 }
     end
   end
 
   subgraph DataAccess["4) Data Insights"]
     direction TB
-    ExportTool@{ img: "/images/logos/hot-export-icon.svg", label: "Export Tool", pos: "b", w: 48, h: 48 }
-    UMap@{ img: "/images/logos/hot-umap-icon.svg", label: "uMap", pos: "b", w: 48, h: 48 }
+    ExportTool@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/hot-export-icon.svg", label: "Export Tool", pos: "b", w: 48, h: 48 }
+    UMap@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/hot-umap-icon.svg", label: "uMap", pos: "b", w: 48, h: 48 }
   end
   end
 
   subgraph External["External"]
-    OSM@{ img: "/images/logos/osm-logo.svg", label: "OpenStreetMap", pos: "b", w: 96, h: 58 }
+    OSM@{ img: "https://raw.githubusercontent.com/hotosm/docs/main/docs/images/logos/osm-logo.svg", label: "OpenStreetMap", pos: "b", w: 96, h: 58 }
   end
 
   %% Main path edges come first, then the Portal links, as linkStyle styles them by position.
@@ -82,7 +81,7 @@ flowchart LR
   Portal --- Imagery
   Portal --- HOTDigitization
   Portal --- FieldMapping
-  Portal <-. "Data extracts (export APIs)" .-> DataAccess
+  Portal <-- "Data extracts (export APIs, optional)" --> DataAccess
 
   linkStyle 0,1,2,3,4,5 stroke:#1F2937
   linkStyle 6,7,8,9 stroke:#D73F3F,stroke-width:3px

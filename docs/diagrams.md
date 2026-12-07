@@ -24,7 +24,6 @@ gaps to aid an effective response.
   <span class="key-box key-external">External</span>
   <span><span class="key-line key-main"></span>Main path</span>
   <span><span class="key-line"></span>Other inputs / outputs</span>
-  <span><span class="key-line key-planned"></span>Planned / optional</span>
 </div>
 
 ### 1. Imagery
@@ -135,8 +134,8 @@ flowchart LR
   Overture -- "Reference data (file)" --> Sandbox
   Sandbox -- "Conflated data (API)" --> OSM
   Sandbox -- "Export (file)" --> ProjectData
-  FAIR -. "Predictions to validate (planned)" .-> TM
-  Panoramax -. "Street-level imagery (planned 2027)" .-> FAIR
+  FAIR -- "Predictions to validate (planned)" --> TM
+  Panoramax -- "Street-level imagery (planned 2027)" --> FAIR
 
   linkStyle default stroke:#A0A6AE
   linkStyle 0,1,2 stroke:#1F2937
@@ -212,8 +211,8 @@ flowchart LR
   ChatMap -- "Map data (file)" --> ProjectData
   StreetCam -- "Street-level photos (file)" --> Panoramax
   Panoramax -- "Street-level imagery feature tagging, e.g. Fotoshi" --> OSM
-  ChatMap -. "Geotagged photos (planned)" .-> Panoramax
-  ProjectData -. "Merge into OSM (optional)" .-> OSM
+  ChatMap -- "Geotagged photos (planned)" --> Panoramax
+  ProjectData -- "Merge into OSM (optional)" --> OSM
   %% Invisible link: keeps CoMapeo beside the other apps without implying a FieldTM integration.
   FieldTM ~~~ Community
 
@@ -277,7 +276,7 @@ flowchart LR
   ProjectData -- "Project data (file)" --> QGIS
   ohsomeNow -- "Statistics & trends" --> QGIS
   RawDataAPI -- "Data extracts (API)" --> Portal
-  ProjectData -. "Dashboards (planned)" .-> Portal
+  ProjectData -- "Dashboards (planned)" --> Portal
 
   linkStyle default stroke:#A0A6AE
   linkStyle 0,1,2,3 stroke:#1F2937

@@ -101,10 +101,6 @@
   border-top: 3px solid #d73f3f;
 }
 
-.key-planned {
-  border-top: 2px dashed #a0a6ae;
-}
-
 @media (max-width: 768px) {
   .mermaid-viewport {
     aspect-ratio: 4 / 3;
