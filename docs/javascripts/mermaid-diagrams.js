@@ -135,7 +135,12 @@
             minZoom: 0.3,
             maxZoom: 8,
           });
-          new ResizeObserver(() => fitToFrame(panZoom)).observe(viewport);
+          // Instant navigation first lays out pages at zero size.
+          new ResizeObserver(([entry]) => {
+            if (entry.contentRect.width > 0) {
+              fitToFrame(panZoom);
+            }
+          }).observe(viewport);
         }
       } catch (error) {
         diagram.innerHTML = `<pre>${String(error)}</pre>`;

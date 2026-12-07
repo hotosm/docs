@@ -11,10 +11,14 @@ help:
 lint:
   uv run pre-commit run --all-files
 
-# Run dev mkdocs server
+# Run dev docs server
 dev:
-  docker run --rm -p 3000:3000 -v $PWD:/docs --workdir /docs \
-  ghcr.io/hotosm/gh-workflows/mkdocs:main serve --dev-addr 0.0.0.0:3000
+  docker compose run --rm --service-ports docs
+
+# Build the static site in site/, including llms.txt
+build:
+  docker compose run --rm docs build
+  docker compose run --rm --entrypoint python3 docs scripts/llms.py
 
 # Docs assistant: up | down | logs | test | eval
 chat cmd="up":

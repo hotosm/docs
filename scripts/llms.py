@@ -1,10 +1,14 @@
 """Write llms.txt (index) and llms-full.txt (all pages) to the site root.
 
-See https://llmstxt.org. Uses a hook to avoid extra build dependencies.
+See https://llmstxt.org. Run after `zensical build`, which has no hook support.
 """
 
 import re
 from pathlib import Path
+
+SITE_URL = "https://docs.hotosm.org"
+DOCS_DIR = Path("docs")
+SITE_DIR = Path("site")
 
 INTRO = """# HOT Docs
 
@@ -28,11 +32,9 @@ TOOL_DOCS = [
 ]
 
 SECTIONS = [
-    ("Tools and workflows", ("index.md", "projects/", "guides/")),
-    ("Developer guide", ("dev-guide/", "dev-practices.md", "modules/", "become-a-contributor.md")),
+    ("Tools and workflows", ("index.md", "projects/")),
+    ("Developer guide", ("dev-guide/", "dev-practices.md", "become-a-contributor.md")),
 ]
-
-pages: dict[str, tuple[str, str, str]] = {}
 
 
 def _summary(markdown: str) -> str:
@@ -51,15 +53,27 @@ def _order(item):
     return (item[0] != "projects/tools-summary.md", item[0])
 
 
-def on_page_markdown(markdown, page, config, files):
-    url = config["site_url"].rstrip("/") + "/" + page.url
-    # Prefer H1 over ambiguous nav labels like "Intro"
-    h1 = re.search(r"^#\s+(.+)$", markdown, re.M)
-    pages[page.file.src_uri] = (h1.group(1).strip() if h1 else page.title, url, markdown)
-    return markdown
+def _page_url(src: str) -> str:
+    path = src.removesuffix(".md")
+    if path.split("/")[-1] in ("index", "README"):
+        path = path.rpartition("/")[0]
+    return f"{SITE_URL}/{path}/" if path else f"{SITE_URL}/"
 
 
-def on_post_build(config):
+def _read_pages() -> dict[str, tuple[str, str, str]]:
+    pages = {}
+    for file in DOCS_DIR.rglob("*.md"):
+        src = file.relative_to(DOCS_DIR).as_posix()
+        markdown = file.read_text(encoding="utf-8")
+        # Prefer H1 over ambiguous nav labels like "Intro"
+        h1 = re.search(r"^#\s+(.+)$", markdown, re.M)
+        title = h1.group(1).strip() if h1 else file.stem
+        pages[src] = (title, _page_url(src), markdown)
+    return pages
+
+
+def main():
+    pages = _read_pages()
     out = [INTRO]
     for name, prefixes in SECTIONS:
         out.append(f"\n## {name}\n")
@@ -70,13 +84,16 @@ def on_post_build(config):
     out.append("\n## Tool documentation\n")
     out += [f"- [{name}]({url})" for name, url in TOOL_DOCS]
     out.append("\n## Optional\n")
-    out.append(f"- [All pages as one file]({config['site_url'].rstrip('/')}/llms-full.txt)")
+    out.append(f"- [All pages as one file]({SITE_URL}/llms-full.txt)")
 
-    site = Path(config["site_dir"])
-    (site / "llms.txt").write_text("\n".join(out) + "\n")
+    (SITE_DIR / "llms.txt").write_text("\n".join(out) + "\n")
     full = [INTRO] + [
         f"\n---\n\nSource: {url}\n\n{md.strip()}\n"
         for src, (title, url, md) in sorted(pages.items(), key=_order)
         if src.startswith(tuple(p for _, ps in SECTIONS for p in ps))
     ]
-    (site / "llms-full.txt").write_text("\n".join(full))
+    (SITE_DIR / "llms-full.txt").write_text("\n".join(full))
+
+
+if __name__ == "__main__":
+    main()

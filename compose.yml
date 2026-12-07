@@ -14,8 +14,10 @@ volumes:
 
 services:
   docs:
-    image: ghcr.io/hotosm/gh-workflows/mkdocs:main
-    command: serve --dev-addr 0.0.0.0:3000
+    image: ghcr.io/astral-sh/uv:0.13.13-python3.14-trixie-slim
+    entrypoint: [uvx, --with, mdx_truly_sane_lists==1.3, zensical==0.1.5]
+    command: [serve, --dev-addr, 0.0.0.0:3000]
+    init: true
     working_dir: /docs
     volumes:
       - .:/docs

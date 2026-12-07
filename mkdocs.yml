@@ -20,6 +20,8 @@ extra:
 
 theme:
   name: material
+  # Red header bar
+  variant: classic
   palette:
     primary: custom
   favicon: assets/images/favicon.png
@@ -63,9 +65,6 @@ markdown_extensions:
 
 plugins:
   - search
-
-hooks:
-  - hooks/llms.py
 
 nav:
   - Home: index.md
