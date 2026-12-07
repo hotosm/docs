@@ -28,6 +28,24 @@
   overflow: hidden;
   box-sizing: border-box;
   touch-action: none;
+  position: relative;
+}
+
+.mermaid-fullscreen {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0 0.4rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  border: 1px solid var(--hot-color-gray-700);
+  border-radius: 0.25rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.mermaid-viewport:fullscreen {
+  border-radius: 0;
 }
 
 .mermaid-diagram {
@@ -77,6 +95,14 @@
 
 .key-main {
   border-top: 3px solid #1f2937;
+}
+
+.key-portal {
+  border-top: 3px solid #d73f3f;
+}
+
+.key-planned {
+  border-top: 2px dashed #a0a6ae;
 }
 
 @media (max-width: 768px) {

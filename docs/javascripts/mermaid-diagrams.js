@@ -1,6 +1,8 @@
+// Renders ```mermaid blocks (class mermaid-source, set in mkdocs.yml) with
+// pan/zoom and a full-screen button. Styling lives in css/extra.css.
 (() => {
   const MERMAID_URL =
-    "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs";
+    "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";
   const SVG_PAN_ZOOM_URL =
     "https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js";
   // fit() makes the diagram touch the frame edges, so zoom out slightly.
@@ -69,6 +71,22 @@
     return panZoomReady;
   }
 
+  function addFullscreenButton(viewport) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mermaid-fullscreen";
+    button.title = "Toggle full screen";
+    button.textContent = "⛶";
+    button.addEventListener("click", () => {
+      if (document.fullscreenElement) {
+        void document.exitFullscreen();
+      } else {
+        void viewport.requestFullscreen();
+      }
+    });
+    viewport.appendChild(button);
+  }
+
   function fitToFrame(panZoom) {
     panZoom.resize();
     panZoom.fit();
@@ -104,6 +122,7 @@
       const diagram = document.createElement("div");
       diagram.className = "mermaid-diagram";
       viewport.appendChild(diagram);
+      addFullscreenButton(viewport);
       block.replaceWith(viewport);
 
       try {

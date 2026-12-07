@@ -24,12 +24,20 @@ gaps to aid an effective response.
   <span class="key-box key-external">External</span>
   <span><span class="key-line key-main"></span>Main path</span>
   <span><span class="key-line"></span>Other inputs / outputs</span>
+  <span><span class="key-line key-planned"></span>Planned / optional</span>
 </div>
 
 ### 1. Imagery
 
 ```mermaid
 flowchart LR
+  subgraph Capture["Capture"]
+    direction TB
+    Drones@{ img: "/images/logos/drone-icon.svg", label: "Drones", pos: "b", w: 56, h: 56 }
+    GCP@{ img: "/images/logos/transmitter.svg", label: "Ground Control Points (GNSS survey)", pos: "b", w: 52, h: 52 }
+    Satellite@{ img: "/images/logos/satellite-icon.svg", label: "Open Satellite Imagery", pos: "b", w: 54, h: 54 }
+  end
+
   subgraph FlightApps["Flight Apps"]
     subgraph Proprietary["Proprietary"]
       direction TB
@@ -38,16 +46,12 @@ flowchart LR
       DJIFly@{ img: "/images/logos/dji-logo.svg", label: "DJI Fly / Pilot 2", pos: "b", w: 92, h: 50 }
       Potensic@{ img: "/images/logos/potensic-logo.jpg", label: "Potensic Pro / Eve", pos: "b", w: 48, h: 48 }
     end
-    subgraph OpenGCS["Open-Source / MAVLink"]
-      direction TB
-      QGroundControl@{ img: "/images/logos/qgroundcontrol-logo.svg", label: "QGroundControl", pos: "b", w: 52, h: 52 }
+    subgraph OpenGCS["Open-Source"]
+      direction LR
+      QGroundControl@{ img: "/images/logos/qgroundcontrol-logo.svg", label: "QGroundControl (ground station)", pos: "b", w: 52, h: 52 }
+      ArduPilot@{ img: "/images/logos/ardupilot-logo.svg", label: "ArduPilot (autopilot)", pos: "b", w: 120, h: 20 }
+      PX4@{ img: "/images/logos/px4-logo.svg", label: "PX4 (autopilot)", pos: "b", w: 84, h: 40 }
     end
-  end
-
-  subgraph Capture["Capture"]
-    direction TB
-    Drones@{ img: "/images/logos/drone-icon.svg", label: "Drones", pos: "b", w: 56, h: 56 }
-    GCP@{ img: "/images/logos/transmitter.svg", label: "Ground Control Points (GNSS survey)", pos: "b", w: 52, h: 52 }
   end
 
   subgraph HOT["Maintained by HOT"]
@@ -62,20 +66,21 @@ flowchart LR
     ODM@{ img: "/images/logos/odm-logo.svg", label: "OpenDroneMap", pos: "b", w: 120, h: 40 }
   end
 
-  Satellite@{ img: "/images/logos/satellite-icon.svg", label: "Open Satellite Imagery", pos: "b", w: 54, h: 54 }
   Mapping@{ img: "/images/logos/user-icon.svg", label: "Mapping tools (TM, fAIr, FieldTM, iD, JOSM, QGIS)", pos: "b", w: 52, h: 52 }
 
   %% Main path edges come first, as linkStyle styles them by position.
-  Drones == "Raw photos (file)" ==> DroneTM
-  DroneTM == "Processing job (API)" ==> ScaleODM
-  ScaleODM == "Autoscaled tasks" ==> ODM
-  ODM == "Orthophoto, DEM, 3D (file)" ==> DroneTM
-  DroneTM == "Orthophoto + metadata (API)" ==> OAM
-  OAM == "Imagery tiles (link) or download (file)" ==> Mapping
+  Drones == "1. Raw photos (file)" ==> DroneTM
+  DroneTM == "2. Processing job (API)" ==> ScaleODM
+  ScaleODM == "3. Autoscaled tasks" ==> ODM
+  ODM == "4. Orthophoto, DEM, 3D (file)" ==> DroneTM
+  DroneTM == "5. Orthophoto + metadata (API)" ==> OAM
+  OAM == "6. Imagery tiles (link) or download (file)" ==> Mapping
   DroneTM -- "Waypoint file (file)" --> FlightApps
   FlightApps -- "Flight control" --> Drones
   GCP -- "GCP coordinates (file)" --> DroneTM
   Satellite -- "Partner imagery (link, STAC)" --> OAM
+  QGroundControl -- "MAVLink" --- ArduPilot
+  QGroundControl -- "MAVLink" --- PX4
 
   linkStyle default stroke:#A0A6AE
   linkStyle 0,1,2,3,4,5 stroke:#1F2937
@@ -88,9 +93,8 @@ flowchart LR
   style Processing fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
 ```
 
-OpenAerialMap is where all of the processed imagery ends up, whether it
-came from a drone, a satellite or an imagery partner. Every later stage
-loads its imagery from OAM.
+All processed imagery ends up in **OpenAerialMap**, the platform from which
+apps read the data later (as a basemap).
 
 ### 2. Remote Mapping
 
@@ -113,17 +117,18 @@ flowchart LR
     end
     Overture@{ img: "/images/logos/overture-logo.svg", label: "Overture / other data", pos: "b", w: 52, h: 50 }
     HuggingFace@{ img: "/images/logos/huggingface-logo.svg", label: "Hugging Face", pos: "b", w: 48, h: 48 }
+    Panoramax@{ img: "/images/logos/panoramax-logo.svg", label: "Panoramax (humanitarian instance)", pos: "b", w: 52, h: 52 }
   end
 
   OSM@{ img: "/images/logos/osm-logo.svg", label: "OpenStreetMap", pos: "b", w: 80, h: 80 }
-  ProjectData@{ img: "/images/logos/database-icon.svg", label: "Non-OSM data", pos: "b", w: 52, h: 52 }
+  ProjectData@{ img: "/images/logos/database-icon.svg", label: "Non-OSM data, for visualisation in <a href='#4-data-insights'>Data Insights tools</a>", pos: "b", w: 52, h: 52 }
 
   %% Main path edges come first, as linkStyle styles them by position.
   OAM == "Imagery (link, TMS)" ==> TM
   TM == "Tasks (link)" ==> Editors
   Editors == "Edits (API)" ==> OSM
   OAM -- "Imagery (link, TMS)" --> FAIR
-  FAIR <-- "fAIrSwipe validation (API)" --> MapSwipe
+  FAIR <-- "Predictions out, validated results back (fAIrSwipe API)" --> MapSwipe
   FAIR -- "Training data + models (file)" --> HuggingFace
   OSM -- "Existing map data (API)" --> TM
   TM -- "Map outside OSM" --> Sandbox
@@ -131,6 +136,7 @@ flowchart LR
   Sandbox -- "Conflated data (API)" --> OSM
   Sandbox -- "Export (file)" --> ProjectData
   FAIR -. "Predictions to validate (planned)" .-> TM
+  Panoramax -. "Street-level imagery (planned 2027)" .-> FAIR
 
   linkStyle default stroke:#A0A6AE
   linkStyle 0,1,2 stroke:#1F2937
@@ -140,10 +146,15 @@ flowchart LR
   style Editors fill:#FFF9C3,stroke:#FAA71E,stroke-width:1px
 ```
 
-Using fAIr is optional. Many TM projects use OAM imagery directly.
+Notes:
 
-If data shouldn't go into OSM, it can be mapped in a TM Sandbox project
-instead, then exported.
+- Using fAIr is optional. Many TM projects use OAM imagery directly.
+- fAIr predictions are **not imported into OSM directly**. They go to TM for
+  review. Conflation into OSM is only feasible after human review.
+- Non-OSM data can be mapped in TM "Sandbox" project, and the final data
+  can be visualized in uMap, QGIS, and other tools.
+- Street level imagery feature detection is also a possibility via fAIr
+  in 2027 (using Panoramax imagery).
 
 ### 3. Field Mapping
 
@@ -164,14 +175,16 @@ flowchart LR
     QField@{ img: "/images/logos/qgis-logo.svg", label: "QField", pos: "b", w: 54, h: 54 }
   end
 
-  subgraph SimpleApps["Simple Apps"]
+  subgraph OSMApps["Simple OSM Apps"]
+    direction TB
+    EveryDoor@{ img: "/images/logos/everydoor-logo.svg", label: "Every Door", pos: "b", w: 40, h: 40 }
+    StreetComplete@{ img: "/images/logos/streetcomplete-logo.svg", label: "StreetComplete", pos: "b", w: 40, h: 40 }
+    CoMaps@{ img: "/images/logos/comaps-logo.png", label: "CoMaps", pos: "b", w: 40, h: 40 }
+  end
+
+  subgraph Community["Different community data platforms"]
     direction TB
     CoMapeo@{ img: "/images/logos/comapeo-logo.png", label: "CoMapeo", pos: "b", w: 40, h: 40 }
-    subgraph OSMApps["OSM Apps"]
-      EveryDoor@{ img: "/images/logos/everydoor-logo.svg", label: "Every Door", pos: "b", w: 40, h: 40 }
-      StreetComplete@{ img: "/images/logos/streetcomplete-logo.svg", label: "StreetComplete", pos: "b", w: 40, h: 40 }
-      CoMaps@{ img: "/images/logos/comaps-logo.png", label: "CoMaps", pos: "b", w: 40, h: 40 }
-    end
   end
 
   subgraph Chat["Chat Apps"]
@@ -181,34 +194,37 @@ flowchart LR
     Signal@{ img: "/images/logos/signal-logo.svg", label: "Signal", pos: "b", w: 32, h: 32 }
   end
   StreetCam@{ img: "/images/logos/user-icon.svg", label: "Phone / 360 camera", pos: "b", w: 52, h: 52 }
-  Panoramax@{ img: "/images/logos/panoramax-logo.svg", label: "Panoramax", pos: "b", w: 52, h: 52 }
-  ProjectData@{ img: "/images/logos/database-icon.svg", label: "Non-OSM data", pos: "b", w: 52, h: 52 }
+  subgraph StreetLevel["Street-level Imagery"]
+    Panoramax@{ img: "/images/logos/panoramax-logo.svg", label: "Panoramax", pos: "b", w: 52, h: 52 }
+  end
+  ProjectData@{ img: "/images/logos/database-icon.svg", label: "Non-OSM data, for visualisation in <a href='#4-data-insights'>Data Insights tools</a>", pos: "b", w: 52, h: 52 }
 
   %% Main path edges come first, as linkStyle styles them by position.
   OAM == "Basemap (link / PMTiles file)" ==> FieldTM
-  FieldTM == "Form or QGIS project + tasks (API)" ==> Survey
-  Survey == "Submissions (API)" ==> FieldTM
+  FieldTM <== "Forms, tasks + submissions (API)" ==> Survey
   FieldTM == "Verified features (API)" ==> OSM
   OSM -- "Existing features (API)" --> FieldTM
-  FieldTM -- "Task area (link / QR)" --> SimpleApps
+  FieldTM -- "Task area (link / QR)" --> OSMApps
   OSMApps -- "Edits (API)" --> OSM
   CoMapeo -- "Observations (file)" --> ProjectData
   FieldTM -- "Survey data (file)" --> ProjectData
   Chat -- "Locations + media (file / bot)" --> ChatMap
   ChatMap -- "Map data (file)" --> ProjectData
   StreetCam -- "Street-level photos (file)" --> Panoramax
-  Panoramax -- "Street imagery in editors (link)" --> OSM
-  FieldTM -. "Street-level capture (planned)" .-> Panoramax
+  Panoramax -- "Street-level imagery feature tagging, e.g. Fotoshi" --> OSM
   ChatMap -. "Geotagged photos (planned)" .-> Panoramax
   ProjectData -. "Merge into OSM (optional)" .-> OSM
+  %% Invisible link: keeps CoMapeo beside the other apps without implying a FieldTM integration.
+  FieldTM ~~~ Community
 
   linkStyle default stroke:#A0A6AE
-  linkStyle 0,1,2,3 stroke:#1F2937
+  linkStyle 0,1,2 stroke:#1F2937
 
   style HOT fill:#FDD0D6,stroke:#D73F3F,stroke-width:2px
   style Survey fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
-  style SimpleApps fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
-  style OSMApps fill:#FFF9C3,stroke:#FAA71E,stroke-width:1px
+  style OSMApps fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
+  style Community fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
+  style StreetLevel fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
   style Chat fill:#FFF59B,stroke:#FAA71E,stroke-width:2px
 ```
 
@@ -216,9 +232,14 @@ Street-level imagery is captured on the ground too, with a phone or a
 360 camera, then uploaded to Panoramax. Mappers can then view it inside
 most OSM editors.
 
+CoMapeo is built for communities who keep their own data. It works
+offline, syncs between phones, and never writes to OSM, so its data
+only leaves when the community exports it.
+
 Not all field data belongs in OSM. For example, a health facility
 assessment, or survey questions specific to a single project. This data
-stays in FieldTM, CoMapeo or ChatMap, and can be exported for use elsewhere.
+stays in FieldTM, CoMapeo or ChatMap, and can be exported for use in the
+Data Insights stage below.
 
 ### 4. Data Insights
 
@@ -232,6 +253,7 @@ flowchart LR
     RawDataAPI@{ img: "/images/logos/hot-logo.svg", label: "Raw Data API", pos: "b", w: 96, h: 58 }
     ExportTool@{ img: "/images/logos/hot-export-icon.svg", label: "Export Tool", pos: "b", w: 48, h: 48 }
     UMap@{ img: "/images/logos/hot-umap-icon.svg", label: "uMap", pos: "b", w: 48, h: 48 }
+    Portal@{ img: "/images/logos/hot-portal-icon.svg", label: "Portal (dashboards planned)", pos: "b", w: 48, h: 48 }
   end
 
   subgraph Analytics["Analytics"]
@@ -254,6 +276,8 @@ flowchart LR
   ProjectData -- "Project data (file)" --> UMap
   ProjectData -- "Project data (file)" --> QGIS
   ohsomeNow -- "Statistics & trends" --> QGIS
+  RawDataAPI -- "Data extracts (API)" --> Portal
+  ProjectData -. "Dashboards (planned)" .-> Portal
 
   linkStyle default stroke:#A0A6AE
   linkStyle 0,1,2,3 stroke:#1F2937

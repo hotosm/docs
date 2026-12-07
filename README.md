@@ -24,6 +24,15 @@ tools. There is more info about [modularization](dev-guide/modularization/intro.
 
 ## The HOT Ecosystem of Tools
 
+<div class="diagram-key">
+  <strong>Legend</strong>
+  <span class="key-box key-hot">Maintained by HOT</span>
+  <span class="key-box key-external">External</span>
+  <span><span class="key-line key-main"></span>Main flow</span>
+  <span><span class="key-line key-portal"></span>Portal link</span>
+  <span><span class="key-line key-planned"></span>Optional</span>
+</div>
+
 ```mermaid
 flowchart LR
   subgraph PortalBox["HOT Portal: one login, linking the tools and project pages from every stage"]
@@ -73,7 +82,7 @@ flowchart LR
   Portal --- Imagery
   Portal --- HOTDigitization
   Portal --- FieldMapping
-  Portal --- DataAccess
+  Portal <-. "Data extracts (export APIs)" .-> DataAccess
 
   linkStyle 0,1,2,3,4,5 stroke:#1F2937
   linkStyle 6,7,8,9 stroke:#D73F3F,stroke-width:3px
