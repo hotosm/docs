@@ -21,6 +21,12 @@ place to start, and we will make sure you are supported every step of the way.
 
 If you have any questions, please ask our community 😊
 
+!!! warning
+
+    As LLMs / AI become increasingly used by developers, please thoroughly
+    read our [Responsible AI Guide][ai] to ensure your work is in line with
+    our values at HOT.
+
 ## What Can I Help With?
 
 ### 🧪 Testing
@@ -106,6 +112,25 @@ A summarized brief workflow is:
     (the PR gets updated automatically).
 13. Changes get merged when ready & you are now officially a contributor!
 
+## 🤖 Using AI Tools
+
+We welcome contributions made with the help of AI tools, as long as they
+are used responsibly and in good faith. A person must stay in charge of the
+work, from start to finish:
+
+- **You own it:** you are the author of everything you submit, and should
+  be able to explain any line of it.
+- **Review it yourself:** check and test every change before asking a
+  maintainer to review it.
+- **Disclose it:** say where AI was used, using the PR template if there is
+  one.
+- **Write to us yourself:** PR descriptions, issues and comments should be
+  in your own words.
+- **Leave `good first issue` tasks** for people learning, without AI.
+
+Automated or low effort contributions will be closed. See our
+[development practices][ai-dev] for the full details.
+
 ## 🖋️ How Contributions Are Handled
 
 There are two small things we ask, and neither one takes any rights away
@@ -144,3 +169,5 @@ channel.
 [3]: mailto:sysadmin@hotosm.org "Sysadmin email"
 [dco]: https://docs.hotosm.org/dev-guide/repo-management/git/#commit-sign-off-dco "Commit Sign-Off (DCO)"
 [4]: https://docs.hotosm.org/code-of-conduct "Code of conduct"
+[ai]: https://responsibleai.guide "Responsible AI Guide"
+[ai-dev]: https://docs.hotosm.org/dev-practices/#using-ai-tools "Using AI tools"

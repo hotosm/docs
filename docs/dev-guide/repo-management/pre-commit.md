@@ -92,9 +92,11 @@ repos:
         args: [--fix, --ignore, CHANGELOG.md, --ignore, .github]
 ```
 
-> Note: the config above is for a monorepo configuration.
->
-> Your repo may not require both Python and JS code formatting.
+!!! note
+
+    The config above is for a monorepo configuration.
+
+    Your repo may not require both Python and JS code formatting.
 
 ### Add Hooks
 

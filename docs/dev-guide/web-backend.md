@@ -193,8 +193,10 @@ multiple processes at the same time, as you may get data inconsistencies.
 To solve this we generate a new db connection within the pool for each separate
 task we run in a thread.
 
-> To avoid issues, look into limiting the thread usage via:
-> <https://stackoverflow.com/questions/73195338/how-to-avoid-database-connection-pool-from-being-exhausted-when-using-fastapi-in>
+!!! tip
+
+    To avoid issues, look into limiting the thread usage via:
+    <https://stackoverflow.com/questions/73195338/how-to-avoid-database-connection-pool-from-being-exhausted-when-using-fastapi-in>
 
 ##### 3) Running an `async def` within a sync `def`
 
@@ -276,8 +278,10 @@ async def run_generate_project_basemap():
         )
 ```
 
-> Note this is very similar to MultiProcessing in Python, but the
-> code is much simpler to use (requires less manual config).
+!!! note
+
+    This is very similar to MultiProcessing in Python, but the
+    code is much simpler to use (requires less manual config).
 
 ##### Note
 
@@ -772,8 +776,8 @@ async def my_data(
 ):
 ```
 
-> It allows us to very effectively define params, including defaults,
-> and dependency injection.
+It allows us to very effectively define params, including defaults,
+and dependency injection.
 
 ##### 6. Use REST Endpoint Naming
 
@@ -792,9 +796,11 @@ In summary:
 - Never use verbs in endpoint: `projects/11/create`
   - Instead use GET, POST, PUT, PATCH, DELETE methods.
 
-> It is also recommended to add a version, e.g. `/v2/projects`, to the API.
->
-> However, if the project is small, this may not always be necessary.
+!!! tip
+
+    It is also recommended to add a version, e.g. `/v2/projects`, to the API.
+
+    However, if the project is small, this may not always be necessary.
 
 ##### 7. Save Files in Chunks
 

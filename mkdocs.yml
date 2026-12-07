@@ -72,7 +72,12 @@ nav:
   - Projects:
       - Intro: projects/tools-summary.md
       - Diagrams: diagrams.md
-      - End-to-End Workflow: https://hotosm.github.io/e2e-mapping
+      - Portal (E2E):
+          - Overview: projects/portal.md
+          - Landing Page: https://portal.hotosm.org
+          - Docs: https://github.com/hotosm/portal/blob/main/ARCHITECTURE.md
+          - Roadmap: https://github.com/hotosm/portal#roadmap
+          - Development: https://github.com/orgs/hotosm/projects/48
       - Tasking Manager:
           - Landing Page: https://tasks.hotosm.org
           - Summary: https://www.hotosm.org/tech-suite/tasking-manager
@@ -123,17 +128,8 @@ nav:
           - Docs: https://hotosm.github.io/raw-data-api/
           - Roadmap: https://github.com/hotosm/raw-data-api/tree/master#product-roadmap
           - Development: https://github.com/orgs/hotosm/projects/29
-      - Portal:
-          - Overview: projects/portal.md
-          - Landing Page: https://portal.hotosm.org
-          - Docs: https://github.com/hotosm/portal/blob/main/ARCHITECTURE.md
-          - Roadmap: https://github.com/hotosm/portal#roadmap
-          - Development: https://github.com/orgs/hotosm/projects/48
+      - uMap: projects/umap.md
       - Future Plans / Ideas: projects/future-plans.md
-  - Guides:
-      - Other Field Mapping Apps: guides/field-apps.md
-      - Share Results With uMap: guides/share-results-umap.md
-  - AI Guide: https://responsibleai.guide
   - Developer Guide:
       - Intro: dev-guide/intro.md
       - Managing Repos:
@@ -157,6 +153,20 @@ nav:
       - Containers Basics:
           - Intro: dev-guide/containers/containers-101.md
           - Local Kubernetes: dev-guide/containers/kubernetes-local-kind.md
+      - Modularization:
+          - Intro: dev-guide/modularization/intro.md
+          - Backend: dev-guide/modularization/backend.md
+          - Frontend: dev-guide/modularization/frontend.md
+          - UI / Design:
+              - UI Components: https://hotosm.github.io/ui/
+          - Python Modules:
+              - OSM Fieldwork: https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/osm-fieldwork
+              - raw-data-api-py: https://hotosm.github.io/raw-data-api-py/
+              - pg-nearest-city: https://hotosm.github.io/pg-nearest-city/
+              - geojson-aoi-parser: https://hotosm.github.io/geojson-aoi-parser/
+              - OSM Login: https://hotosm.github.io/osm-login-python/
+              - Area Splitter: https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/area-splitter
+              - fAIr Utilities: https://hotosm.github.io/fAIr-utilities/
       - Tech Decisions:
           - Overview: decisions/README.md
           - Frontend framework: decisions/0015-frontend-right-tool.md
@@ -184,20 +194,6 @@ nav:
       - Tailscale Cluster Access: devops/tailscale-cluster-access.md
       - Reusable CI Workflows: https://hotosm.github.io/gh-workflows/
       - Kubernetes: https://hotosm.github.io/k8s-infra
-  - Modularization:
-      - Info: modules.md
-      - Backend: modules/backend.md
-      - Frontend: modules/frontend.md
-      - UI / Design:
-          - UI Components: https://hotosm.github.io/ui/
-      - Python Modules:
-          - OSM Fieldwork: https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/osm-fieldwork
-          - raw-data-api-py: https://hotosm.github.io/raw-data-api-py/
-          - pg-nearest-city: https://hotosm.github.io/pg-nearest-city/
-          - geojson-aoi-parser: https://hotosm.github.io/geojson-aoi-parser/
-          - OSM Login: https://hotosm.github.io/osm-login-python/
-          - Area Splitter: https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/area-splitter
-          - fAIr Utilities: https://hotosm.github.io/fAIr-utilities/
   - Other Sites:
       - Toolbox: https://toolbox.hotosm.org
       - Learn OSM: https://learnosm.org

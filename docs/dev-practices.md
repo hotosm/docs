@@ -58,8 +58,8 @@ Devs new to HOT can start at [Defining How We Build](#defining-how-we-build).
 - Once we have gathered feedback, this should be divided up into actionable Git
   issues by the PO / Tech Lead and grouped into projects or releases.
 
-  > See the [project management](#project-management) and [releases](#releases)
-  > sections for details about grouping tasks into themes.
+  See the [project management](#project-management) and [releases](#releases)
+  sections for details about grouping tasks into themes.
 
 #### User Requests
 
@@ -80,7 +80,7 @@ Devs new to HOT can start at [Defining How We Build](#defining-how-we-build).
 - The PO / Tech Lead should triage tasks, assign priorities, and group into projects
   or releases.
 
-  > See the [issue labels section](#issue-tags) for details about priority assignment.
+  See the [issue labels section](#issue-tags) for details about priority assignment.
 
 #### Co-Designing With Developers
 
@@ -159,9 +159,12 @@ Users can keep informed about ongoing tasks in various ways:
 
 ### Using AI Tools
 
-- Everyone must read and follow the
-  [Responsible AI Guide](https://responsibleai.guide), in particular the
-  [AI-Assisted Coding Guide](https://responsibleai.guide/ai-assisted-coding-guide).
+!!! warning
+
+    Everyone must read and follow the
+    [Responsible AI Guide](https://responsibleai.guide), in particular the
+    [AI-Assisted Coding Guide](https://responsibleai.guide/ai-assisted-coding-guide).
+
 - AI coding assistants are fine to use, but your work should include meaningful human
   effort and judgement:
   - Work should be AI-assisted, never AI-driven. Don't let autonomous agents
@@ -206,16 +209,22 @@ Management of tasks and code via Github.
   - `effort:low`: small task, likely a few hours.
   - `effort:medium`: larger task, may take a day or two.
   - `effort:high`: a broader scope task with unclear timeline.
-    > Ideally there should not be many tasks with `effort:high`.
-    > If there are, consider breaking them down to smaller tasks.
+
+    !!! tip
+
+        Ideally there should not be many tasks with `effort:high`.
+        If there are, consider breaking them down to smaller tasks.
 
 - The testing status can be tracked:
   - `testing:ready`: the issue has been fixed and is ready to test.
   - `testing:fail`: the issue was not fixed as intended and requires additional
     work from the developer.
   - The `testing:xx` label can be removed when an issue is closed.
-    > Note that `testing` is used as a simpler alternative to project management
-    > terminology such as `quality control` or `quality assurance`.
+
+    !!! note
+
+        `testing` is used as a simpler alternative to project management
+        terminology such as `quality control` or `quality assurance`.
 
 - Issues marked `good first issue` are approachable to newcomers in the repo.
   - Ideally the repo should always have a few low priority `good first issue`

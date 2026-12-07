@@ -137,7 +137,9 @@ nodes:
 EOF
 ```
 
-> The cluster will be named 'kind-local'
+!!! note
+
+    The cluster will be named 'kind-local'
 
 <!-- markdownlint-disable -->
 <details>
@@ -168,9 +170,11 @@ nodes:
 </details>
 <!-- markdownlint-enable -->
 
-> Cluster services will be accessible under <http://localhost:7080>
->
-> Change the hostPort variable if you wish to use a different port.
+!!! note
+
+    Cluster services will be accessible under <http://localhost:7080>
+
+    Change the hostPort variable if you wish to use a different port.
 
 ## Deploy the Ingress Controller
 
@@ -372,13 +376,10 @@ spec:
 </details>
 <!-- markdownlint-enable -->
 
-> $ curl localhost:7080/foo/hostname
->
-> should output "foo-app"
->
-> $ curl localhost:7080/bar/hostname
->
-> should output "bar-app"
+```bash
+curl localhost:7080/foo/hostname  # should output "foo-app"
+curl localhost:7080/bar/hostname  # should output "bar-app"
+```
 
 Cleanup test resources:
 

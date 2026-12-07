@@ -55,7 +55,9 @@ frontend as _oam.hotosm.org_.
 
 For the kubernetes namespace we will go with the following naming scheme:
 
-> [tool-name]-[component]-[env].[cluster-namespace].[cluster-name].hotosm.org
+```text
+[tool-name]-[component]-[env].[cluster-namespace].[cluster-name].hotosm.org
+```
 
 Our cluster name will be "k8s-prod" (including the environment), so the OAM
 eoAPI will be _eoapi-backend-prod.imagery-services.k8s-prod.hotosm.org_ which

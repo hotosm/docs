@@ -64,8 +64,10 @@ However, there is an important distinction between two types of package:
   Such as HOT's web APIs that underpin it's tools
   (raw-data-api, TM, FieldTM, etc).
 
-> Capping **upper limits** for library dependencies has long term negative
-> effects, and should never be taken lightly.
+!!! warning
+
+    Capping **upper limits** for library dependencies has long term negative
+    effects, and should never be taken lightly.
 
 #### Locking for Applications
 
@@ -129,10 +131,12 @@ The packages should **never** have pinned dependencies to a specific version.
 **It is recommended that versions should be pinned in an open ended way, using
 greater than or equal too (>=)**.
 
-> For this to work, a minimum required version of a dependency should
-> be established. There is little point pinning >= if a very up to
-> date version of a dependency is used (forcing the installer to update
-> to a very recent version).
+!!! note
+
+    For this to work, a minimum required version of a dependency should
+    be established. There is little point pinning >= if a very up to
+    date version of a dependency is used (forcing the installer to update
+    to a very recent version).
 
 This ensures that a minimum version of the dependency is used, but does not
 prevent dependency upgrades for those using the package.
@@ -144,9 +148,11 @@ predict.
 For longevity, it is best to provide the most flexible option for dependency
 solvers: **>=**.
 
-> Only add a cap if a dependency is known to be incompatible or there is
-> a high (>75%) chance of it being incompatible in its next release.
-> An example of a library that should probably be capped is GDAL.
+!!! note
+
+    Only add a cap if a dependency is known to be incompatible or there is
+    a high (>75%) chance of it being incompatible in its next release.
+    An example of a library that should probably be capped is GDAL.
 
 Some more in depth technical reading can be found
 [in this useful breakdown](https://iscinumpy.dev/post/bound-version-constraints/#tldr).

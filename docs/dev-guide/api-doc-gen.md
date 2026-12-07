@@ -28,7 +28,9 @@ show_source: false
 heading_level: 3
 ```
 
-> Note that all methods within a class a picked up automatically.
+!!! note
+
+    All methods within a class are picked up automatically.
 
 ## Javascript
 

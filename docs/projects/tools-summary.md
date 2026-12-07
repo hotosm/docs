@@ -144,9 +144,11 @@ But you may only need to use a single tool.
   preliminary until checked in MapSwipe, TM or the field), there is no high
   resolution imagery, or no model works well for your area and feature type.
 
-> MapSwipe (not a HOT tool) is often the quickest way to validate fAIr output:
-> volunteers swipe through imagery on a phone to answer yes / no questions at
-> scale. It doesn't draw or edit features.
+!!! tip
+
+    MapSwipe (not a HOT tool) is often the quickest way to validate fAIr output:
+    volunteers swipe through imagery on a phone to answer yes / no questions at
+    scale. It doesn't draw or edit features.
 
 #### FieldTM
 

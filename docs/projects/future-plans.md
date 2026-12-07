@@ -84,7 +84,7 @@ they live in, and produce open data for the benefit of others.
 
 ### Shared UI Components
 
-See [this page](../modules/frontend.md) for more details.
+See [this page](../dev-guide/modularization/frontend.md) for more details.
 
 - We don't have the resources to implement a very in-depth design
   system across all of our tools.
@@ -107,7 +107,7 @@ See [this page](../modules/frontend.md) for more details.
 
 ### Python Modules (Backend)
 
-See [this page](../modules/backend.md) for more details.
+See [this page](../dev-guide/modularization/backend.md) for more details.
 
 We have a lot of duplicated logic that could be centralised:
 

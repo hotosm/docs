@@ -1,6 +1,8 @@
 # Use React as our main frontend library
 
-> Amended by [0015 - Choose the frontend by the job, and allow Svelte](./0015-frontend-right-tool.md).
+!!! info
+
+    Amended by [0015 - Choose the frontend by the job, and allow Svelte](./0015-frontend-right-tool.md).
 
 ## Context and Problem Statement
 

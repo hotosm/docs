@@ -20,7 +20,7 @@ The following additional documentation is provided:
 
 HOT is working towards the modularization of our code to improve
 maintainability and implement an end-to-end user flow between multiple
-tools. There is more info about [modularization](modules.md) of our code.
+tools. There is more info about [modularization](dev-guide/modularization/intro.md) of our code.
 
 ## The HOT Ecosystem of Tools
 

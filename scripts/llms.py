@@ -1,6 +1,6 @@
 """Write llms.txt (index) and llms-full.txt (all pages) to the site root.
 
-See https://llmstxt.org. Run after `zensical build`, which has no hook support.
+See https://llmstxt.org. Run after `zensical build`, which has no hook support like mkdocs.
 """
 
 import re

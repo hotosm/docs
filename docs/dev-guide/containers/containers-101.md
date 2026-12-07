@@ -40,8 +40,10 @@ how to build an image, and how to use a container.**
 
 ## Definitions
 
-> Note: 'Docker' is often used in place of the word 'Container',
-> as this was the main project to popularise containers.
+!!! note
+
+    'Docker' is often used in place of the word 'Container',
+    as this was the main project to popularise containers.
 
 - **Container (Docker Image)**: essentially a frozen state of an
   operating system, including filesystem, built-in command line tools,

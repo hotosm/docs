@@ -146,8 +146,10 @@ kubectl cnpg install generate \
   --replicas 3
 ```
 
-> To delete the cluster, simply run the same command but use
-> `kubectl delete` instead of `kubectl apply`.
+!!! tip
+
+    To delete the cluster, simply run the same command but use
+    `kubectl delete` instead of `kubectl apply`.
 
 ### Get the DB Credentials
 
@@ -161,8 +163,10 @@ kubectl get secret fmtm-db-app -o jsonpath='{.data.password}' | base64 -d
 kubectl get secret fmtm-db-app -o jsonpath='{.data.pgpass}' | base64 -d
 ```
 
-> In production the `superuserSecret` and `initdb.secret` spec values can be
-> set to use a secret from a centralised secret manager.
+!!! note
+
+    In production the `superuserSecret` and `initdb.secret` spec values can be
+    set to use a secret from a centralised secret manager.
 
 ### Connection Pooling
 
