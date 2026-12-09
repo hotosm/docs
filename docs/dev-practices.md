@@ -176,6 +176,9 @@ Users can keep informed about ongoing tasks in various ways:
   - Say in the PR description where AI was used.
   - Write PR descriptions and comments yourself, don't paste LLM output.
   - Never put secrets, user data, or partner data into AI tools.
+  - If you use a coding agent, install our
+    [agent skills](https://github.com/hotosm/agent-skills) so it follows
+    these practices.
 - PRs or comments that look automated or low effort will be closed, and
   accounts that repeatedly submit them blocked. Reviewing them costs us far
   more than it cost to create them (see
