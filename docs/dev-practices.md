@@ -1,6 +1,6 @@
 # HOT's Development Practices
 
-This was last updated on 24/11/2026 and details how we build software.
+This was last updated on 09/12/2026 and details how we build software.
 
 It applies to everyone writing code for our tools: HOT staff, contractors,
 and volunteers. Contracts reference it too, including the AI usage rules.
@@ -170,6 +170,9 @@ Users can keep informed about ongoing tasks in various ways:
   - Work should be AI-assisted, never AI-driven. Don't let autonomous agents
     write code or open PRs without you directing and checking each change.
   - You own every line you submit, and should be able to explain any of it.
+  - Read every line, and hold it to the standard you would want to receive.
+    Refactor for clarity, and keep code comments short and in plain language.
+  - Use AI to improve the quality of your work, not to replace your judgement.
   - Say in the PR description where AI was used.
   - Write PR descriptions and comments yourself, don't paste LLM output.
   - Never put secrets, user data, or partner data into AI tools.
