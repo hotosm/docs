@@ -25,9 +25,9 @@ basic questions and help with debugging issues.
 | Drone TM              | [Here][5]        | [Sam Woodcock][8] ([email][9]), [Ping][28] ([email][29])      | [Kshitij][26] ([email][27]), [Ramya][6] ([email][7])   |
 | OpenAerialMap         | [Here][10]       | [Sam Woodcock][8] ([email][9]), [Cristiano][11] ([email][12]) | [Ishan][22] ([email][23]), [Kshitij][26] ([email][27]) |
 | fAIr                  | [Here][13]       | [Kshitij][26] ([email][27]), [Sam Woodcock][8] ([email][9])   | [Anil][20] ([email][21]) (infra), TBC (code)           |
-| ChatMap               | [Use general][1] | [Emi][16] ([email][17])                                       | [Abdelrahman][24] ([email][25])                        |
-| uMap                  | [Use general][1] | [Emi][16] ([email][17])                                       | Not needed (it's simple)                               |
-| Portal                | [Use general][1] | [Emi][16] ([email][17]), contractors                          | [Cristiano][11] ([email][12])                          |
+| ChatMap               | [Here][30]       | [Emi][16] ([email][17])                                       | [Abdelrahman][24] ([email][25])                        |
+| uMap                  | [Here][31]       | [Emi][16] ([email][17])                                       | Not needed (it's simple)                               |
+| Portal                | [Use general][1] | [Emi][16] ([email][17]), contractors                          | Contractors on Slack                                   |
 | Shared Login          | [Use general][1] | [Emi][16] ([email][17]), contractors                          | [Sam Woodcock][8] ([email][9])                         |
 | Data export pipelines | [Use general][1] | [Sam Woodcock][8] ([email][9]), [Kshitij][26] ([email][27])   | [Ishan][22] ([email][23])                              |
 | DevOps across tools   | [Use general][1] | [Sam Woodcock][8] ([email][9])                                | [Anil][20] ([email][21])                               |
@@ -64,3 +64,5 @@ basic questions and help with debugging issues.
 [27]: mailto:kshitij.sharma@hotosm.org "Kshitij email"
 [28]: slack://user?team=T042TUWCB&id=U06KJE6JC72 "Ping on Slack"
 [29]: mailto:ping.yee@hotosm.org "Ping email"
+[30]: slack://channel?team=T042TUWCB&id=C08GSJBLKE3 "ChatMap channel"
+[31]: slack://channel?team=T042TUWCB&id=C0AFTV687E0 "uMap channel"
