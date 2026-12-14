@@ -6,28 +6,37 @@ For general enquiries please contact us via the
 Alternatively, you can contact the community lead for the tech
 team [Petya][18] (or via [email][19]).
 
-If you need support for a specific tool, here are the most recent
-focal points to contact.
+If you need support for a specific tool, contact the primary focal
+points first. Each tool also has a 'second', who should be able to answer
+basic questions and help with debugging issues.
+
+!!! note
+
+    'Seconds' have a 2hr handover session planned every 6 months,
+    to ensure there is someone else in the tech team with basic
+    knowledge in case the 'primary' is not available.
 
 <!-- markdownlint-disable -->
 
-| Tool            | Slack Channel    | Direct Contact                      |
-| --------------- | ---------------- | ----------------------------------- |
-| Tasking Manager | [Here][3]        | Ramya: [Slack][6], [Email][7]       |
-| Field TM        | [Here][4]        | Ramya: [Slack][6], [Email][7]       |
-| Drone TM        | [Here][5]        | Sam: [Slack][8], [Email][9]         |
-| OpenAerialMap   | [Here][10]       | Cristiano: [Slack][11], [Email][12] |
-| fAIr            | [Here][13]       | Omran: [Slack][14], [Email][15]     |
-| ChatMap         | [Use general][1] | Emi: [Slack][16], [Email][17]       |
-| uMap            | [Use general][1] | Emi: [Slack][16], [Email][17]       |
-| Portal          | [Use general][1] | Emi: [Slack][16], [Email][17]       |
-| Export Tool     | [Use general][1] | Sam: [Slack][8], [Email][9]         |
+| Tool                  | Slack Channel    | Primary                                                       | Second                                                 |
+| --------------------- | ---------------- | ------------------------------------------------------------- | ------------------------------------------------------ |
+| Tasking Manager       | [Here][3]        | [Ramya][6] ([email][7]) & Prabin                              | [Sam Woodcock][8] ([email][9])                         |
+| Field TM              | [Here][4]        | [Sam Woodcock][8] ([email][9]), [Ishan][22] ([email][23])     | [Ramya][6] ([email][7])                                |
+| Drone TM              | [Here][5]        | [Sam Woodcock][8] ([email][9]), [Ping][28] ([email][29])      | [Kshitij][26] ([email][27]), [Ramya][6] ([email][7])   |
+| OpenAerialMap         | [Here][10]       | [Sam Woodcock][8] ([email][9]), [Cristiano][11] ([email][12]) | [Ishan][22] ([email][23]), [Kshitij][26] ([email][27]) |
+| fAIr                  | [Here][13]       | [Kshitij][26] ([email][27]), [Sam Woodcock][8] ([email][9])   | [Anil][20] ([email][21]) (infra), TBC (code)           |
+| ChatMap               | [Use general][1] | [Emi][16] ([email][17])                                       | [Abdelrahman][24] ([email][25])                        |
+| uMap                  | [Use general][1] | [Emi][16] ([email][17])                                       | Not needed (it's simple)                               |
+| Portal                | [Use general][1] | [Emi][16] ([email][17]), contractors                          | [Cristiano][11] ([email][12])                          |
+| Shared Login          | [Use general][1] | [Emi][16] ([email][17]), contractors                          | [Sam Woodcock][8] ([email][9])                         |
+| Data export pipelines | [Use general][1] | [Sam Woodcock][8] ([email][9]), [Kshitij][26] ([email][27])   | [Ishan][22] ([email][23])                              |
+| DevOps across tools   | [Use general][1] | [Sam Woodcock][8] ([email][9])                                | [Anil][20] ([email][21])                               |
 
 <!-- markdownlint-enable -->
 
 !!! note
 
-    Slack is preferred, but email is also possible.
+    Names link to Slack, which is preferred, but email is also possible.
 
 [1]: slack://channel?team=T042TUWCB&id=C042TUWCV "General Slack"
 [3]: slack://channel?team=T042TUWCB&id=C319P09PB "TM channel"
@@ -36,14 +45,22 @@ focal points to contact.
 [6]: slack://user?team=T042TUWCB&id=U9N5QKBQE "Ramya on Slack"
 [7]: mailto:ramya.ragupathy@hotosm.org "Ramya email"
 [8]: slack://user?team=T042TUWCB&id=U04B5SLPARK "Sam on Slack"
-[9]: mailto:sam.woodcock@protonmail.com "Sam email"
+[9]: mailto:sam.woodcock@hotosm.org "Sam email"
 [10]: slack://channel?team=T042TUWCB&id=C20E7CSSK "OpenAerialMap channel"
 [11]: slack://user?team=T042TUWCB&id=U042TUWCK "Cristiano on Slack"
 [12]: mailto:cristiano.giovando@hotosm.org "Cristiano email"
 [13]: slack://channel?team=T042TUWCB&id=C0542U7DLA0 "fAIr channel"
-[14]: slack://user?team=T042TUWCB&id=U021U2NRCV8 "Omran on Slack"
-[15]: mailto:omran.najjar@hotosm.org "Omran email"
 [16]: slack://user?team=T042TUWCB&id=U03792XTA6M "Emi on Slack"
 [17]: mailto:emilio.mariscal@hotosm.org "Emi email"
 [18]: slack://user?team=T042TUWCB&id=U02U2505SM8 "Petya on slack"
 [19]: mailto:petya.kangalova@hotosm.org "Petya email"
+[20]: slack://user?team=T042TUWCB&id=U0C64F1TVEY "Anil on Slack"
+[21]: mailto:anil.rajrimal@hotosm.org "Anil email"
+[22]: slack://user?team=T042TUWCB&id=U0C5YRV0HQE "Ishan on Slack"
+[23]: mailto:ishan.shrestha@hotosm.org "Ishan email"
+[24]: slack://user?team=T042TUWCB&id=U0AC62GAY3V "Abdelrahman on Slack"
+[25]: mailto:abdelrahman.katkat@hotosm.org "Abdelrahman email"
+[26]: slack://user?team=T042TUWCB&id=U02G3MRLJRL "Kshitij on Slack"
+[27]: mailto:kshitij.sharma@hotosm.org "Kshitij email"
+[28]: slack://user?team=T042TUWCB&id=U06KJE6JC72 "Ping on Slack"
+[29]: mailto:ping.yee@hotosm.org "Ping email"
