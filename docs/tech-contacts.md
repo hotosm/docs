@@ -27,7 +27,7 @@ basic questions and help with debugging issues.
 | fAIr                  | [Here][13]       | [Kshitij][26] ([email][27])    | [Sam Woodcock][8] ([email][9]), [Anil][20] ([email][21]) (infra)                       |
 | ChatMap               | [Here][30]       | [Emi][16] ([email][17])        | [Abdelrahman][24] ([email][25])                                                        |
 | uMap                  | [Here][31]       | [Emi][16] ([email][17])        | Not needed (it's simple)                                                               |
-| Portal                | [Use general][1] | [Emi][16] ([email][17])        | [Ramya][6] ([email][9])Slack                                                           |
+| Portal                | [Use general][1] | [Emi][16] ([email][17])        | [Ramya][6] ([email][9])                                                                |
 | Shared Login          | [Use general][1] | [Emi][16] ([email][17])        | [Sam Woodcock][8] ([email][9])                                                         |
 | Data export pipelines | [Use general][1] | [Sam Woodcock][8] ([email][9]) | [Kshitij][26] ([email][27]), [Ishan][22] ([email][23])                                 |
 | DevOps across tools   | [Use general][1] | [Anil][20] ([email][21])       | [Sam Woodcock][8] ([email][9])                                                         |
