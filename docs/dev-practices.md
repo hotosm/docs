@@ -1,6 +1,6 @@
 # HOT's Development Practices
 
-This was last updated on 09/12/2026 and details how we build software.
+This was last updated on 15/12/2026 and details how we build software.
 
 It applies to everyone writing code for our tools: HOT staff, contractors,
 and volunteers. Contracts reference it too, including the AI usage rules.
@@ -14,6 +14,7 @@ Devs new to HOT can start at [Defining How We Build](#defining-how-we-build).
   them.
 - Bigger decisions are written down and agreed **before** code is written.
 - AI tools are fine to use, but **you own every line** you submit.
+- People talk to people: no AI-generated PR descriptions, comments or messages.
 - Every PR is reviewed by at least one human dev before merge.
 - Show it works: tests in CI, plus a demo and walkthrough of what was built.
 
@@ -172,12 +173,13 @@ Users can keep informed about ongoing tasks in various ways:
   - You own every line you submit, and should be able to explain any of it.
   - Read every line, and hold it to the standard you would want to receive.
     Refactor for clarity, and keep code comments short and in plain language.
-  - Use AI to improve the quality of your work, not to replace your judgement.
   - Say in the PR description where AI was used.
-  - Write PR descriptions and comments yourself, don't paste LLM output.
+  - AI-generated responses are **not acceptable** in PRs, issues, Slack, or
+    anywhere else we talk about HOT tools. Write it yourself, in your own
+    words. We want to talk to people and build a community.
   - Never put secrets, user data, or partner data into AI tools.
   - If you use a coding agent, install our
-    [agent skills](https://github.com/hotosm/agent-skills) so it follows
+    [agent skills](https://github.com/hotosm/coding-agent-skills) so it follows
     these practices.
 - PRs or comments that look automated or low effort will be closed, and
   accounts that repeatedly submit them blocked. Reviewing them costs us far
@@ -290,6 +292,10 @@ code!
 - **Assign** devs for review - frontend can review backend and vice versa.
 - For larger changes, the author should walk through the code on a call,
   explaining the approach taken, rather than the reviewer reading it alone.
+- AI can help you review, but check what it finds and **write the comments**
+  yourself. Don't paste its output.
+- When addressing review comments, push small follow-up commits. Don't
+  regenerate the code, as the reviewer then has to start again.
 - Once review is complete and the PR is out of draft state, then **any dev can
   merge**.
 

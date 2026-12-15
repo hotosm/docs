@@ -124,8 +124,8 @@ work, from start to finish:
   maintainer to review it.
 - **Disclose it:** say where AI was used, using the PR template if there is
   one.
-- **Write to us yourself:** PR descriptions, issues and comments should be
-  in your own words.
+- **Write to us yourself:** PR descriptions, issues, comments and messages
+  must be in your own words. AI-generated responses are not acceptable.
 - **Leave `good first issue` tasks** for people learning, without AI.
 
 Automated or low effort contributions will be closed. See our
