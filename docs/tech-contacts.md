@@ -18,19 +18,19 @@ basic questions and help with debugging issues.
 
 <!-- markdownlint-disable -->
 
-| Tool                  | Slack Channel    | Primary                        | Second                                                                                 |
-| --------------------- | ---------------- | ------------------------------ | -------------------------------------------------------------------------------------- |
-| Tasking Manager       | [Here][3]        | [Ramya][6] ([email][7])        | Prabin, [Sam Woodcock][8] ([email][9])                                                 |
-| Field TM              | [Here][4]        | [Sam Woodcock][8] ([email][9]) | [Ishan][22] ([email][23]), [Ramya][6] ([email][7])                                     |
-| Drone TM              | [Here][5]        | [Sam Woodcock][8] ([email][9]) | [Ping][28] ([email][29]), [Kshitij][26] ([email][27]), [Ramya][6] ([email][7])         |
-| OpenAerialMap         | [Here][10]       | [Cristiano][11] ([email][12])  | [Sam Woodcock][8] ([email][9]), [Ishan][22] ([email][23]), [Kshitij][26] ([email][27]) |
-| fAIr                  | [Here][13]       | [Kshitij][26] ([email][27])    | [Sam Woodcock][8] ([email][9]), [Anil][20] ([email][21]) (infra)                       |
-| ChatMap               | [Here][30]       | [Emi][16] ([email][17])        | [Abdelrahman][24] ([email][25])                                                        |
-| uMap                  | [Here][31]       | [Emi][16] ([email][17])        | Not needed (it's simple)                                                               |
-| Portal                | [Use general][1] | [Emi][16] ([email][17])        | [Ramya][6] ([email][9])                                                                |
-| Shared Login          | [Use general][1] | [Emi][16] ([email][17])        | [Sam Woodcock][8] ([email][9])                                                         |
-| Data export pipelines | [Use general][1] | [Sam Woodcock][8] ([email][9]) | [Kshitij][26] ([email][27]), [Ishan][22] ([email][23])                                 |
-| DevOps across tools   | [Use general][1] | [Anil][20] ([email][21])       | [Sam Woodcock][8] ([email][9])                                                         |
+| Tool                  | Slack Channel    | Primary                        | Second                                                                                                          |
+| --------------------- | ---------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Tasking Manager       | [Here][3]        | [Ramya][6] ([email][7])        | Prabin, [Sam Woodcock][8] ([email][9])                                                                          |
+| Field TM              | [Here][4]        | [Sam Woodcock][8] ([email][9]) | [Ishan][22] ([email][23]), [Ramya][6] ([email][7])                                                              |
+| Drone TM              | [Here][5]        | [Sam Woodcock][8] ([email][9]) | [Ping][28] ([email][29]), [Kshitij][26] ([email][27]), [Ramya][6] ([email][7]), [Abdelrahman][24] ([email][25]) |
+| OpenAerialMap         | [Here][10]       | [Cristiano][11] ([email][12])  | [Sam Woodcock][8] ([email][9]), [Ishan][22] ([email][23]), [Kshitij][26] ([email][27])                          |
+| fAIr                  | [Here][13]       | [Kshitij][26] ([email][27])    | [Sam Woodcock][8] ([email][9]), [Anil][20] ([email][21]) (infra)                                                |
+| ChatMap               | [Here][30]       | [Emi][16] ([email][17])        | [Abdelrahman][24] ([email][25]), [Kshitij][26] ([email][27])                                                    |
+| uMap                  | [Here][31]       | [Emi][16] ([email][17])        | Not needed (it's simple)                                                                                        |
+| Portal                | [Use general][1] | [Emi][16] ([email][17])        | [Ramya][6] ([email][9])                                                                                         |
+| Shared Login          | [Use general][1] | [Emi][16] ([email][17])        | [Sam Woodcock][8] ([email][9])                                                                                  |
+| Data export pipelines | [Use general][1] | [Sam Woodcock][8] ([email][9]) | [Kshitij][26] ([email][27]), [Ishan][22] ([email][23])                                                          |
+| DevOps across tools   | [Use general][1] | [Anil][20] ([email][21])       | [Sam Woodcock][8] ([email][9])                                                                                  |
 
 <!-- markdownlint-enable -->
 
