@@ -11,7 +11,7 @@ solve dependency version compatibility and install them locally
 within your repo, in a `node_modules` directory.
 
 The only recommendation would be to **use PNPM**, as it has a much neater
-concept then the other two tools. Dependency locking is fast, and
+concept than the other two tools. Dependency locking is fast, and
 package installation is _shared_ across repositories using a global
 package store on your system.
 
@@ -23,10 +23,10 @@ tools have attempted to replicate.
 ### tl;dr
 
 - Use `pyproject.toml` over `requirements.txt` and separate config files.
-- Use [uv](https://docs.astral.sh/uv) to solve the depenedencies for your
+- Use [uv](https://docs.astral.sh/uv) to solve the dependencies for your
   packages.
 - Lock with `>=` for libraries, and `==` for applications.
-- Upper bound caping should not be used, e.g. `<=x.x.x`.
+- Upper bound capping should not be used, e.g. `<=x.x.x`.
 
 ### Using pyproject.toml
 
@@ -42,7 +42,7 @@ suites (pytest), etc.
 
 [uv](https://docs.astral.sh/uv) is recommended.
 
-Their docs are quite comprensive, so we won't duplicate here.
+Their docs are quite comprehensive, so we won't duplicate here.
 
 Main reasoning:
 
@@ -50,7 +50,7 @@ Main reasoning:
 - Replaces multiple tools in one (pip, pyenv, twine, venv).
 - Ridiculously fast dependency solving (seconds).
 - Very comprehensive feature set, active community, and full
-  time paid developers working on it (funded by astraL.sh).
+  time paid developers working on it (funded by astral.sh).
 
 ### Locking Dependency Versions
 
@@ -61,7 +61,7 @@ However, there is an important distinction between two types of package:
 
 - Libraries: An underlying Python module that is used _within_ another tool.
 - Applications: A software tool. Typically not installable.
-  Such as HOT's web APIs that underpin it's tools
+  Such as HOT's web APIs that underpin its tools
   (raw-data-api, TM, FieldTM, etc).
 
 !!! warning
@@ -82,7 +82,7 @@ There are three main options for pinning.
 pip install mydep==1.0.4
 ```
 
-**This is generally the recommended approach for reproducable environments.**
+**This is generally the recommended approach for reproducible environments.**
 
 ##### Approximate Versions
 
@@ -110,7 +110,7 @@ This will install any version **greater** than that specified.
 This means breaking changes may be introduced if v2.0.0 is released.
 
 This is not recommended for applications, as installing one day may work,
-then break the next day due a dependency update.
+then break the next day due to a dependency update.
 
 #### Locking for Libraries / Packages
 
@@ -124,12 +124,12 @@ Examples would be:
 - [osm-rawdata](https://github.com/hotosm/osm-rawdata)
 - [area-splitter](https://github.com/hotosm/field-tm/tree/dev/src/backend/packages/area-splitter)
 
-In these cases, the packages requires underlying dependencies to function.
+In these cases, the package requires underlying dependencies to function.
 
 The packages should **never** have pinned dependencies to a specific version.
 
 **It is recommended that versions should be pinned in an open ended way, using
-greater than or equal too (>=)**.
+greater than or equal to (>=)**.
 
 !!! note
 
