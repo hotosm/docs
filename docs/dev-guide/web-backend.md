@@ -188,7 +188,7 @@ def a_synchronous_function(db):
 
 **Note** that in the above example, we cannot pass the db object from the parent
 function into the functions spawned in threads.
-This is becaue a single database connection should not be written to by
+This is because a single database connection should not be written to by
 multiple processes at the same time, as you may get data inconsistencies.
 To solve this we generate a new db connection within the pool for each separate
 task we run in a thread.
