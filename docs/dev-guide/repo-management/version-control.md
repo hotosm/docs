@@ -60,7 +60,7 @@ and automated changelogs.
 
 `pip install commitizen`
 
-### Commiting Code
+### Committing Code
 
 - Instead of `git commit` use `cz commit` and follow the prompts.
 - You can select the type of commit, plus additional metadata.
@@ -88,7 +88,7 @@ and automated changelogs.
 
 This will:
 
-- Update the SemVer version number in locations specific in `pyproject.toml`,
+- Update the SemVer version number in locations specified in `pyproject.toml`,
   throughout the codebase.
   - If a `feat` commit is included, the version is bumped by a minor
     increment (0.x.0), if only `fix` is included a patch will be used

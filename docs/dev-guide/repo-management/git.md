@@ -2,7 +2,7 @@
 
 ## Git - The Basics
 
-Is is a tool we all know and love.
+It is a tool we all know and love.
 
 There are a few basic concepts that would be good to master.
 
@@ -72,7 +72,7 @@ or **Merge Request** (the same thing).
 
 ### Pull Requests
 
-A pull requests (PR) is used to merge the code from your forked
+A pull request (PR) is used to merge the code from your forked
 repository into the original code repository.
 
 You should describe as accurately as possible what solution your
@@ -114,7 +114,7 @@ Visually this will be:
 ### Merge vs Rebase
 
 - Use merge for feature → main (work finished).
-  - When on develop use merge to include a (idealy finished) feature
+  - When on develop use merge to include a (ideally finished) feature
 - Use rebase for develop → feature (work in progress).
   - When on the feature branch use rebase from develop to include
     the latest changes
@@ -141,7 +141,7 @@ git stash drop
 
 ### Anticipating a Merge
 
-- Often in a developers workflow, they create on PR, then while waiting for review
+- Often in a developer's workflow, they create one PR, then while waiting for review
   work on another PR.
 - If `PR-2` relies on work from `PR-1` to be merged, this can be an issue.
 - One approach to solving this dilemma is informally called 'anticipating a merge'.

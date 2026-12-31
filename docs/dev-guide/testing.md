@@ -15,9 +15,9 @@
 ### Integration Testing
 
 - Verifies that different units or modules work together as expected.
-- For example and endpoint on a web API can be tested as such:
-  - Call and endpoint that triggers code in various modules.
-  - Standarise the input to the test, for example a specific JSON.
+- For example an endpoint on a web API can be tested as such:
+  - Call an endpoint that triggers code in various modules.
+  - Standardise the input to the test, for example a specific JSON.
   - Check the output data matches the expected output, every time it runs.
 - Typically backend tests, but can also be written to group together
   multiple frontend unit tests (for example, testing a component state).
@@ -40,7 +40,7 @@
   expected.
 - For example, a screenshot of a page can be taken on a page load, then
   compared against a page load in a future test. This will determine if
-  any unexpected visual regression has occured.
+  any unexpected visual regression has occurred.
 - Page elements can be navigated and interacted with using [various
   properties](https://playwright.dev/docs/locators), such as element
   names, ids, labels, to lower level CSS and XPath if required.
@@ -60,14 +60,14 @@
 ### Security Testing
 
 - Identifies Common Vulnerabilities and Exposures (CVEs) in software.
-- CVEs are publically available lists of identified security flaws in code.
+- CVEs are publicly available lists of identified security flaws in code.
 - One way to test this could be container image scanning, which checks for
   vulnerabilities in the underlying operating system, plus the code and dependencies.
 
 ### Smoke Testing
 
 - A test to pretty much see if your application starts up.
-- If a smoke test fails, then you application failed to initialise.
+- If a smoke test fails, then your application failed to initialise.
 - Particularly useful to test if a container runs as expected.
 - Useful to include in CI to prevent deployment if smoke test fails.
 

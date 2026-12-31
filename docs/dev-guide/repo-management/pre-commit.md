@@ -4,7 +4,7 @@
 
 Git has **hooks**, which can run code on various events:
 
-- Prior to commiting code (pre-commit).
+- Prior to committing code (pre-commit).
 - After committing code (post-commit).
 - After checking out a branch (post-checkout).
 - Before rebasing (pre-rebase).
